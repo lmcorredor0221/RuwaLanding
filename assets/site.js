@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Ruwa Studio — Interacción mínima y accesible (WCAG 2.2 AA)
+   1. Navegación móvil accesible (aria-expanded, Escape, foco)
+   2. Comparador real en el Hero: Daniela (pista socrática) vs IA genérica
+   3. Validación accesible del formulario de demo
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // 1. Menú móvil accesible
+  const toggleBtn = document.querySelector("[data-menu-toggle]");
+  const nav = document.getElementById("navegacion-principal");
+
+  if (toggleBtn && nav) {
+    const closeMenu = () => {
+      nav.classList.remove("is-open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+      nav.classList.toggle("is-open", !expanded);
+      toggleBtn.setAttribute("aria-expanded", String(!expanded));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        closeMenu();
+        toggleBtn.focus();
+      }
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+  }
+
+  // 2. Chat interactivo y animado de Daniela en el Hero (3 frentes: Matemáticas, Física, Lectura)
+  const demoRoot = document.querySelector("[data-socratic-demo]");
+  if (demoRoot) {
+    const scenarios = {
+      matematicas: {
+        daniela: {
+          messages: [
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "Hice 3x − 4 = 18 para resolver 3(x − 4) = 18 y no me da exacto. ¿Cuál es la respuesta?"
+            },
+            {
+              role: "daniela",
+              sender: "Daniela · Pista socrática",
+              text: "Detengámonos en el −4. Al multiplicar 3 por (x − 4), ¿el 3 multiplica solo a la x o también al −4? Reescribe ese primer paso."
+            },
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "Ah, también al −4: queda 3x − 12 = 18. Entonces 3x = 30 y x = 10."
+            },
+            {
+              role: "daniela",
+              sender: "Daniela · Confirmación",
+              text: "Exacto. Corregiste tú mismo la propiedad distributiva y llegaste a x = 10."
+            }
+          ],
+          note: "<strong>Registro para el docente:</strong> tropiezo en propiedad distributiva · superado con 1 pista."
+        },
+        generic: {
+          messages: [
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "Hice 3x − 4 = 18 para resolver 3(x − 4) = 18 y no me da exacto. ¿Cuál es la respuesta?"
+            },
+            {
+              role: "generic",
+              sender: "IA genérica · Respuesta directa",
+              text: "La respuesta es x = 10. Paso 1: 3x − 12 = 18. Paso 2: 3x = 30. Paso 3: x = 10. Copia este procedimiento."
+            }
+          ],
+          note: "<strong>Qué ocurre en el aula:</strong> el estudiante copia el resultado en 5 segundos sin revisar su error ni dejar evidencia real al docente."
+        }
+      },
+      fisica: {
+        daniela: {
+          messages: [
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "Un carro frena de 20 m/s a 0 en 4 s. ¿La aceleración es 5 o −5 m/s²? Dime cuál marco."
+            },
+            {
+              role: "daniela",
+              sender: "Daniela · Pista socrática",
+              text: "La magnitud (5 m/s²) está bien. Antes del signo: el carro avanza pero pierde velocidad. ¿Qué signo da velocidad final menos inicial?"
+            },
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "0 − 20 es −20, dividido en 4 da −5 m/s² porque está frenando."
+            },
+            {
+              role: "daniela",
+              sender: "Daniela · Confirmación",
+              text: "Correcto. Conectaste el signo negativo con el frenado en lugar de adivinar la opción."
+            }
+          ],
+          note: "<strong>Registro para el docente:</strong> criterio de signo en cinemática · comprendido con 1 pista."
+        },
+        generic: {
+          messages: [
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "Un carro frena de 20 m/s a 0 en 4 s. ¿La aceleración es 5 o −5 m/s²? Dime cuál marco."
+            },
+            {
+              role: "generic",
+              sender: "IA genérica · Respuesta directa",
+              text: "Marca −5 m/s². Fórmula: a = (0 − 20) / 4 = −5 m/s²."
+            }
+          ],
+          note: "<strong>Qué ocurre en el aula:</strong> resuelve el ejercicio puntual pero no construye criterio sobre vectores ni signos en cinemática."
+        }
+      },
+      lectura: {
+        daniela: {
+          messages: [
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "No encuentro la tesis del ensayo sobre energía solar. ¿Me haces el resumen para entregar hoy?"
+            },
+            {
+              role: "daniela",
+              sender: "Daniela · Pista socrática",
+              text: "En vez de resumirlo por ti, lee el último párrafo de la introducción: ¿qué postura defiende el autor frente a los costos de transición?"
+            },
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "Dice que aunque la instalación inicial es alta, la energía solar reduce costos a mediano plazo."
+            },
+            {
+              role: "daniela",
+              sender: "Daniela · Confirmación",
+              text: "Esa es la tesis. Ahora escríbela con tus palabras y busca dos argumentos del texto que la respalden."
+            }
+          ],
+          note: "<strong>Registro para el docente:</strong> identificación de tesis · proceso propio de lectura verificado."
+        },
+        generic: {
+          messages: [
+            {
+              role: "student",
+              sender: "Estudiante",
+              text: "No encuentro la tesis del ensayo sobre energía solar. ¿Me haces el resumen para entregar hoy?"
+            },
+            {
+              role: "generic",
+              sender: "IA genérica · Respuesta directa",
+              text: "Aquí tienes el resumen listo para entregar: El ensayo sostiene que la energía solar es viable gracias a la caída de costos de almacenamiento..."
+            }
+          ],
+          note: "<strong>Qué ocurre en el aula:</strong> sustituye la comprensión lectora e impide que el docente evalúe el razonamiento propio del estudiante."
+        }
+      }
+    };
+
+    let currentSubject = "matematicas";
+    let currentMode = "daniela";
+    let activeTimers = [];
+
+    const threadEl = demoRoot.querySelector("[data-chat-thread]");
+    const typingEl = demoRoot.querySelector("[data-chat-typing]");
+    const typingLabelEl = demoRoot.querySelector("[data-typing-label]");
+    const noteEl = demoRoot.querySelector("[data-chat-note]");
+    const replayBtn = demoRoot.querySelector("[data-chat-replay]");
+    const subjectBtns = demoRoot.querySelectorAll("[data-subject]");
+    const modeTabs = demoRoot.querySelectorAll("[data-mode]");
+
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const clearTimers = () => {
+      activeTimers.forEach((id) => window.clearTimeout(id));
+      activeTimers = [];
+    };
+
+    const createBubble = (msg) => {
+      const wrap = document.createElement("div");
+      wrap.className = "chat-msg chat-msg-" + msg.role;
+      const sender = document.createElement("span");
+      sender.className = "chat-sender";
+      sender.textContent = msg.sender;
+      const body = document.createElement("p");
+      body.textContent = msg.text;
+      wrap.appendChild(sender);
+      wrap.appendChild(body);
+      return wrap;
+    };
+
+    const playConversation = () => {
+      clearTimers();
+      const payload = scenarios[currentSubject][currentMode];
+      const isGeneric = currentMode === "generic";
+
+      subjectBtns.forEach((btn) => {
+        btn.setAttribute(
+          "aria-pressed",
+          String(btn.getAttribute("data-subject") === currentSubject)
+        );
+      });
+
+      modeTabs.forEach((tab) => {
+        tab.setAttribute(
+          "aria-selected",
+          String(tab.getAttribute("data-mode") === currentMode)
+        );
+      });
+
+      threadEl.innerHTML = "";
+      noteEl.innerHTML = payload.note;
+      noteEl.classList.toggle("is-generic", isGeneric);
+
+      if (prefersReduced) {
+        typingEl.hidden = true;
+        noteEl.classList.remove("is-hidden-note");
+        payload.messages.forEach((msg) => {
+          const el = createBubble(msg);
+          el.classList.add("is-visible");
+          threadEl.appendChild(el);
+        });
+        return;
+      }
+
+      noteEl.classList.add("is-hidden-note");
+      typingEl.hidden = true;
+
+      let elapsed = 0;
+      payload.messages.forEach((msg, index) => {
+        const showTypingBefore = index > 0;
+        if (showTypingBefore) {
+          const typingStart = elapsed;
+          activeTimers.push(
+            window.setTimeout(() => {
+              typingLabelEl.textContent =
+                msg.role === "student"
+                  ? "Estudiante responde"
+                  : msg.role === "generic"
+                    ? "IA genérica genera respuesta"
+                    : "Daniela formula una pista";
+              typingEl.hidden = false;
+            }, typingStart)
+          );
+          elapsed += msg.role === "generic" ? 420 : 720;
+        }
+
+        const msgTime = elapsed;
+        activeTimers.push(
+          window.setTimeout(() => {
+            typingEl.hidden = true;
+            const el = createBubble(msg);
+            threadEl.appendChild(el);
+            window.requestAnimationFrame(() => {
+              el.classList.add("is-visible");
+            });
+          }, msgTime)
+        );
+
+        elapsed += index === 0 ? 450 : 780;
+      });
+
+      activeTimers.push(
+        window.setTimeout(() => {
+          typingEl.hidden = true;
+          noteEl.classList.remove("is-hidden-note");
+        }, elapsed - 260)
+      );
+    };
+
+    subjectBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentSubject = btn.getAttribute("data-subject");
+        playConversation();
+      });
+    });
+
+    modeTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        currentMode = tab.getAttribute("data-mode");
+        playConversation();
+      });
+    });
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", playConversation);
+    }
+
+    playConversation();
+  }
+
+  // 3. Validación accesible del formulario de solicitud de demo
+  const demoForm = document.querySelector("[data-demo-form]");
+  if (demoForm) {
+    const statusBox = document.getElementById("estado-formulario");
+
+    demoForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nombre = demoForm.querySelector("#nombre").value.trim();
+      const correo = demoForm.querySelector("#correo").value.trim();
+      const institucion = demoForm.querySelector("#institucion").value.trim();
+      const rol = demoForm.querySelector("#rol").value;
+
+      if (!nombre || !correo || !institucion || !rol) {
+        statusBox.className = "form-status is-visible is-error";
+        statusBox.textContent =
+          "Por favor completa tu nombre, correo institucional, institución y rol para agendar la demostración.";
+        statusBox.focus();
+        return;
+      }
+
+      statusBox.className = "form-status is-visible is-success";
+      statusBox.innerHTML =
+        "<strong>Solicitud registrada.</strong> Gracias, " +
+        nombre.replace(/</g, "&lt;") +
+        ". Nuestro equipo revisará el contexto de " +
+        institucion.replace(/</g, "&lt;") +
+        " y te escribirá a " +
+        correo.replace(/</g, "&lt;") +
+        " en menos de un día hábil con opciones de horario para una sesión de 30 minutos.";
+      demoForm.reset();
+      statusBox.focus();
+    });
+  }
+
+  // 4. Micro-interacción sobria: dibujo del recorrido cian al entrar en viewport + botón repetir
+  const pathStage = document.querySelector("[data-reveal-path]");
+  if (pathStage) {
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const replayBtn = pathStage.querySelector("[data-replay-path]");
+
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-path-ready");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              pathStage.classList.add("is-inview");
+              observer.unobserve(pathStage);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(pathStage);
+
+      if (replayBtn) {
+        replayBtn.addEventListener("click", () => {
+          pathStage.classList.remove("is-inview");
+          void pathStage.offsetWidth;
+          window.requestAnimationFrame(() => {
+            pathStage.classList.add("is-inview");
+          });
+        });
+      }
+    } else {
+      pathStage.classList.add("is-inview");
+      if (replayBtn) {
+        replayBtn.hidden = true;
+      }
+    }
+  }
+})();

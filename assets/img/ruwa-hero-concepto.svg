@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" fill="none" role="img" aria-labelledby="concepto-titulo concepto-desc">
+  <title id="concepto-titulo">Contraste entre atajo de IA genérica y camino socrático de Daniela</title>
+  <desc id="concepto-desc">Diagrama comparativo: arriba, la IA genérica traza un atajo directo desde la pregunta hasta una respuesta copiada; abajo, Daniela recorre un camino socrático en color cian que pasa por pista oportuna, error detectado, nuevo intento y criterio propio.</desc>
+
+  <!-- Fondo de referencia sutil -->
+  <rect x="0.5" y="0.5" width="1119" height="369" rx="16" fill="#042B57" stroke="rgba(255,255,255,0.14)"/>
+
+  <!-- Etiquetas de contraste -->
+  <text x="48" y="54" fill="#9BB6D3" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">ATAJO · IA GENÉRICA</text>
+  <text x="48" y="214" fill="#63E2FF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">CAMINO SOCRÁTICO · DANIELA</text>
+
+  <!-- Carril superior: Atajo directo (apagado, discontinuo) -->
+  <line x1="92" y1="108" x2="1028" y2="108" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <circle cx="92" cy="108" r="8" fill="#042B57" stroke="#9BB6D3" stroke-width="2.5"/>
+  <circle cx="1028" cy="108" r="8" fill="#042B57" stroke="#E08686" stroke-width="2.5"/>
+
+  <text x="92" y="142" fill="#DCE8F5" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="15" font-weight="600">Pregunta del estudiante</text>
+  <text x="560" y="94" text-anchor="middle" fill="#9BB6D3" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14">Sin pausa, sin pregunta guía, sin revisión del error</text>
+  <text x="1028" y="142" text-anchor="end" fill="#F2B3B3" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="15" font-weight="600">Respuesta lista para copiar</text>
+
+  <!-- Divisor sutil -->
+  <line x1="48" y1="176" x2="1072" y2="176" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+
+  <!-- Carril inferior: Recorrido cian ascendente (camino socrático) -->
+  <path d="M 92 292 C 200 292, 232 260, 326 260 C 420 260, 452 296, 560 282 C 668 268, 700 236, 794 236 C 888 236, 932 222, 1028 222" stroke="rgba(0,200,248,0.22)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 92 292 C 200 292, 232 260, 326 260 C 420 260, 452 296, 560 282 C 668 268, 700 236, 794 236 C 888 236, 932 222, 1028 222" stroke="#00C8F8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Nodos del camino socrático -->
+  <circle cx="92" cy="292" r="9" fill="#03254C" stroke="#00C8F8" stroke-width="3"/>
+  <circle cx="326" cy="260" r="9" fill="#03254C" stroke="#00C8F8" stroke-width="3"/>
+  <circle cx="560" cy="282" r="9" fill="#03254C" stroke="#00C8F8" stroke-width="3"/>
+  <circle cx="794" cy="236" r="9" fill="#03254C" stroke="#00C8F8" stroke-width="3"/>
+  <circle cx="1028" cy="222" r="11" fill="#00C8F8"/>
+
+  <!-- Textos de cada hito -->
+  <text x="92" y="330" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">1. Pregunta</text>
+  <text x="326" y="302" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">2. Pista oportuna</text>
+  <text x="560" y="324" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">3. Error detectado</text>
+  <text x="794" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">4. Nuevo intento</text>
+  <text x="1028" y="266" text-anchor="end" fill="#63E2FF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="15" font-weight="800">5. Criterio propio</text>
+</svg>

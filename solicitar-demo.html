@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar una demo — Ruwa Studio</title>
+  <meta name="description" content="Agenda una demostración de 30 minutos de Daniela con el equipo de Ruwa Studio para evaluar un piloto en tu colegio o universidad.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="Ruwa Studio — Ir a inicio">
+        <span class="brand-logo-wrap">
+          <img src="assets/img/ruwa-studio-logo.jpg" alt="Ruwa Studio" width="1024" height="682" fetchpriority="high">
+        </span>
+        <span class="brand-tagline-nav">Herramientas para pensar</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="navegacion-principal">
+        Menú
+      </button>
+
+      <nav id="navegacion-principal" class="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li><a class="nav-link" href="productos/daniela.html">Productos</a></li>
+          <li><a class="nav-link" href="para-instituciones.html">Para instituciones</a></li>
+          <li><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+        </ul>
+        <div class="nav-cta-wrap">
+          <a class="btn btn-primary" href="solicitar-demo.html" aria-current="page">Solicitar una demo</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero" aria-labelledby="titulo-demo">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Solicitar una demo</span>
+        </nav>
+
+        <h1 id="titulo-demo">Solicitar una demo de Daniela</h1>
+        <p class="lead">
+          En 30 minutos probamos Daniela sobre una materia de su institución, mostramos la vista docente y respondemos las preguntas de su equipo académico.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Formulario y detalles de la demostración">
+      <div class="container form-grid">
+        <div class="form-card">
+          <h2 style="font-size: 1.75rem;">Cuéntenos sobre su institución</h2>
+          <p style="color: var(--ink-muted); margin-bottom: 24px;">
+            Respondemos en menos de un día hábil con horarios disponibles. Los campos con * son obligatorios.
+          </p>
+
+          <form data-demo-form novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="nombre">Nombre completo *</label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej. María Fernanda Gómez">
+              </div>
+
+              <div class="field">
+                <label for="correo">Correo institucional *</label>
+                <input id="correo" name="correo" type="email" autocomplete="email" required placeholder="nombre@institucion.edu.co">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="institucion">Colegio o universidad *</label>
+                <input id="institucion" name="institucion" type="text" autocomplete="organization" required placeholder="Nombre de la institución">
+              </div>
+
+              <div class="field">
+                <label for="rol">Su rol *</label>
+                <select id="rol" name="rol" required>
+                  <option value="">Seleccione una opción</option>
+                  <option value="rector">Rector / Vicerrector / Director general</option>
+                  <option value="decano">Decano / Director de programa</option>
+                  <option value="coordinador">Coordinador académico / Jefe de área</option>
+                  <option value="docente">Docente</option>
+                  <option value="innovacion">Innovación educativa / Tecnología</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contexto">Materias o grados que le gustaría ver en la demo (opcional)</label>
+              <textarea id="contexto" name="contexto" placeholder="Ej. Matemáticas en grados 9° a 11°, o Cálculo I en primer semestre..."></textarea>
+              <span class="field-hint">Usamos este dato únicamente para preparar un ejemplo pertinente para la sesión.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Agendar demostración de 30 minutos
+            </button>
+
+            <div
+              id="estado-formulario"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              tabindex="-1">
+            </div>
+          </form>
+        </div>
+
+        <aside aria-label="Qué esperar de la demostración">
+          <div class="panel" style="margin-bottom: 20px;">
+            <h3>Qué veremos en la sesión</h3>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                <span><strong>Recorrido del estudiante:</strong> cómo Daniela guía con pistas sin entregar la respuesta en una materia de su interés.</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                <span><strong>Control docente:</strong> configuración de guías, límites de ayuda y panel de seguimiento grupal.</span>
+              </li>
+              <li>
+                <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
+                <span><strong>Ruta de piloto:</strong> alcance, tiempos y qué indicadores mediríamos si deciden probarlo en un curso.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel-paper">
+            <h3>¿Prefiere explorar primero por su cuenta?</h3>
+            <p style="font-size: 0.94rem; color: var(--ink-muted);">
+              Puede revisar el funcionamiento del producto y nuestra metodología de piloto antes de agendar una reunión.
+            </p>
+            <div class="btn-group" style="margin-top: 16px;">
+              <a class="btn btn-secondary" href="productos/daniela.html">Explorar Daniela</a>
+              <a class="btn btn-secondary" href="para-instituciones.html">Ver guía de piloto</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark-surface">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img
+            class="footer-brand-logo"
+            src="assets/img/ruwa-studio-logo.jpg"
+            alt="Ruwa Studio — Herramientas para pensar"
+            width="1024"
+            height="682"
+            loading="lazy">
+          <p>
+            Tecnología educativa construida con oficio para fortalecer el criterio de estudiantes y docentes en América Latina.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navegación</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos/daniela.html">Productos · Daniela</a></li>
+            <li><a href="para-instituciones.html">Para instituciones</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Para instituciones</div>
+          <ul class="footer-links">
+            <li><a href="para-instituciones.html#piloto">Cómo funciona un piloto</a></li>
+            <li><a href="para-instituciones.html#medicion">Qué medimos y cómo</a></li>
+            <li><a href="solicitar-demo.html">Solicitar una demo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Contacto</div>
+          <ul class="footer-links">
+            <li><a href="solicitar-demo.html">Agendar demostración institucional</a></li>
+            <li><span>América Latina · Colegios y universidades</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Ruwa Studio. Herramientas para pensar.</span>
+        <span>Daniela es un producto de Ruwa Studio.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
