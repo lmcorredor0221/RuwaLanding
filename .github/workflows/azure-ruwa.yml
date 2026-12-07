@@ -1,0 +1,131 @@
+name: Prepare or deploy Ruwa on Azure Free
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish the prepared site to Azure Static Web Apps
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-ruwa-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out selected main commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Assemble only public static files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          root = Path.cwd()
+          output = root / 'site'
+          output.mkdir()
+          pages = (
+              'index.html', 'nosotros.html',
+              'para-instituciones.html', 'solicitar-demo.html',
+          )
+          allowed = {'.html', '.css', '.js', '.jpg', '.jpeg', '.png', '.svg',
+                     '.webp', '.gif', '.ico', '.avif', '.woff', '.woff2', '.ttf'}
+          files = [root / name for name in pages]
+          for folder in ('assets', 'productos'):
+              source = root / folder
+              if not source.is_dir() or source.is_symlink():
+                  raise SystemExit(f'Invalid public directory: {folder}')
+              for item in source.rglob('*'):
+                  relative = item.relative_to(root)
+                  if item.is_symlink():
+                      raise SystemExit(f'Symlinks are not publishable: {relative}')
+                  if any(part.startswith('.') for part in relative.parts):
+                      continue
+                  if item.is_file():
+                      files.append(item)
+          for source in sorted(files):
+              relative = source.relative_to(root)
+              if source.is_symlink() or not source.is_file() or source.suffix.lower() not in allowed:
+                  raise SystemExit(f'File outside the public allowlist: {relative}')
+              target = output / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, target)
+          print(f'Prepared {len(files)} public files in site/.')
+          PY
+
+      - name: Upload public site artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ruwa-site-${{ github.sha }}
+          path: site/
+          if-no-files-found: error
+          include-hidden-files: false
+          retention-days: 7
+
+      - name: Record preparation and publication controls
+        env:
+          SITE_SHA: ${{ github.sha }}
+          DEPLOY_REQUESTED: ${{ inputs.deploy }}
+          DEPLOYMENT_ENABLED: ${{ vars.AZURE_DEPLOYMENT_ENABLED }}
+        run: |
+          {
+            printf '## Ruwa preparado\n\n'
+            printf 'Commit: `%s`\n\n' "$SITE_SHA"
+            printf 'Publicación solicitada: `%s`. Habilitación del repositorio: `%s`.\n\n' "$DEPLOY_REQUESTED" "$DEPLOYMENT_ENABLED"
+            printf 'Solo se publica cuando ambas opciones son `true`; el resultado se muestra en el job deploy.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && inputs.deploy && vars.AZURE_DEPLOYMENT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: azure-config
+    steps:
+      - name: Check out deployment metadata
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the prepared site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ruwa-site-${{ github.sha }}
+          path: site/
+
+      - name: Check the configured destination
+        env:
+          AZURE_STATIC_WEB_APP_NAME: ${{ vars.AZURE_STATIC_WEB_APP_NAME }}
+          AZURE_STATIC_WEB_APPS_API_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          test "$AZURE_STATIC_WEB_APP_NAME" = 'ruwa-landing-free' || {
+            printf '::error::Set AZURE_STATIC_WEB_APP_NAME to ruwa-landing-free.\n'
+            exit 1
+          }
+          test -n "$AZURE_STATIC_WEB_APPS_API_TOKEN" || {
+            printf '::error::Configure AZURE_STATIC_WEB_APPS_API_TOKEN for the target Static Web App.\n'
+            exit 1
+          }
+
+      - name: Publish Ruwa
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: site
+          api_location: ''
+          output_location: ''
+          skip_app_build: true
