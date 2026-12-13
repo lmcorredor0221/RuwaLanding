@@ -303,7 +303,7 @@ p:last-child {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px 12px;
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
@@ -326,8 +326,8 @@ p:last-child {
 .nav-link[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 12px;
+  right: 12px;
   bottom: 5px;
   height: 2px;
   background: var(--cobalt);
@@ -335,7 +335,13 @@ p:last-child {
 }
 
 .nav-cta-wrap {
-  margin-left: 14px;
+  display: flex;
+  gap: 10px;
+  margin-left: 4px;
+}
+
+.nav-cta-wrap .btn {
+  padding-inline: 16px;
 }
 
 .menu-toggle {
@@ -1671,6 +1677,12 @@ p:last-child {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+@media (max-width: 1199px) {
+  .brand-tagline-nav {
+    display: none;
+  }
+}
+
 @media (max-width: 1040px) {
   .hero-grid,
   .problem-grid,
@@ -1728,17 +1740,9 @@ p:last-child {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .brand-tagline-nav {
-    display: none;
-  }
 }
 
-@media (max-width: 820px) {
-  .container {
-    padding: 0 20px;
-  }
-
+@media (max-width: 1000px) {
   .menu-toggle {
     display: inline-flex;
   }
@@ -1749,6 +1753,8 @@ p:last-child {
     left: 0;
     right: 0;
     top: var(--header-h);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
     background: #ffffff;
     border-bottom: 1px solid var(--hairline-strong);
     box-shadow: var(--shadow-elevated);
@@ -1777,13 +1783,16 @@ p:last-child {
   }
 
   .nav-cta-wrap {
+    flex-direction: column;
     margin-left: 0;
     padding-top: 10px;
     border-top: 1px solid var(--hairline);
   }
+}
 
-  .nav-cta-wrap .btn {
-    width: 100%;
+@media (max-width: 820px) {
+  .container {
+    padding: 0 20px;
   }
 
   .grid-2,
@@ -1818,6 +1827,12 @@ p:last-child {
 
   .form-card {
     padding: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-hero .btn-group .btn {
+    width: 100%;
   }
 }
 
