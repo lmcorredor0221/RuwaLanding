@@ -3,6 +3,9 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const product = '/productos/daniela.html';
 const example = product + '#experiencia';
 const next = '[data-next]';
+const answer = (page, number, category) => page
+  .getByRole('radiogroup', { name: 'Taller ' + number })
+  .getByRole('radio', { name: category });
 
 test.beforeEach(async ({ page }) => {
   await page.route(/^https:/, route => route.abort());
@@ -40,17 +43,18 @@ test('la matriz justifica los pesos, las pistas y la falta de evidencia', async 
   await expect(page.locator('[data-independence]')).toHaveText('25 %');
   await page.locator('[data-panel="0"] summary').press('Enter');
   await expect(page.locator('[data-calculation]')).toContainText('(100 + 85 + 70 + 70) ÷ 4 = 81,25 %');
-  const second = page.getByRole('button', { name: 'Taller 2, sin pistas' });
-  await second.press('Enter');
+  const second = answer(page, 2, 'Sin pistas');
+  await second.press('Space');
+  await expect(second).toBeChecked();
   await expect(second).toBeFocused();
   await expect(page.locator('[data-calculation]')).toContainText('= 85 %');
   await expect(page.locator('[data-autonomy]')).toContainText('2 de 4 aciertos sin pistas = 50 %');
   await expect(page.locator('[data-status]')).toHaveText('Sin señal nueva');
   await expect(page.locator('[data-step="1"]')).toBeDisabled();
-  await page.getByRole('button', { name: 'Taller 4, error' }).click();
+  await answer(page, 4, 'Error').check();
   await expect(page.locator('[data-status]')).toHaveText('Por verificar');
   await expect(page.locator(next)).toContainText('Ver una brecha confirmada');
-  for (const i of [1, 2, 3]) await page.getByRole('button', { name: 'Taller ' + i + ', error' }).click();
+  for (const i of [1, 2, 3]) await answer(page, i, 'Error').check();
   await expect(page.locator('[data-score]')).toHaveText('0 %');
   await expect(page.locator('[data-independence]')).toHaveText('Sin datos');
   await page.click('[data-example=pendiente]');
@@ -111,7 +115,7 @@ for (const [name, score, title] of [
     await expect(page.locator('#orientacion')).toBeVisible();
     await page.click('[data-back]');
     await expect(page.locator('[data-score]')).toHaveText(score);
-    await page.getByRole('button', { name: 'Taller 1, 1 pista' }).click();
+    await answer(page, 1, '1 pista').check();
     await page.click(next);
     await expect(page.locator('#orientacion')).toBeHidden();
     await page.click(next);

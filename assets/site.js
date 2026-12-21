@@ -49,6 +49,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Cuando Tab o un toque salen del menú, no cubrir el control de destino.
+    function closeOutside(event) {
+      if (nav.classList.contains("is-open") &&
+          !nav.contains(event.target) && !toggleBtn.contains(event.target)) closeMenu();
+    }
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("click", closeOutside);
+    window.matchMedia("(max-width: 1120px)").addEventListener("change", closeMenu);
+
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
     });

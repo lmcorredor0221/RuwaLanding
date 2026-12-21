@@ -1539,7 +1539,7 @@ p:last-child {
   min-height: 46px;
   padding: 10px 14px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: max(1rem, 16px);
   color: var(--ink);
   background: #ffffff;
   border: 1.5px solid var(--hairline-strong);
@@ -1768,6 +1768,7 @@ p:last-child {
     display: flex;
   }
 
+  .nav-list, .nav-cta-wrap { flex-shrink: 0; }
   .nav-list {
     flex-direction: column;
     align-items: stretch;
@@ -1863,7 +1864,12 @@ p:last-child {
 
 /* Lecturas y ejemplos. La navegación y la evidencia siguen disponibles sin JS. */
 [hidden] { display: none !important; }
-:where([id]) { scroll-margin-top: calc(var(--header-h) + 1rem); }
+:where([id], a, button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+:where(h1, h2, h3, h4, .rigor-big-stat, .btn, .text-link, .model summary) {
+  overflow-wrap: anywhere;
+}
 :where(.form-grid, .origin-grid, .field-row, .learning-grid, .split-asymmetric, .footer-grid) > * {
   min-width: 0;
 }
@@ -2028,3 +2034,17 @@ html:not(.js-path-ready) [data-replay-path] { display: none; }
 .model-content h3 { font-size: 1.06rem; margin: 18px 0 6px; }
 .model-refs { font-size: .88rem; color: var(--ink-muted); }
 .model .btn-group, .learning-hero > .container > .btn-group { margin-top: 26px; }
+
+@media (max-width: 820px), (pointer: coarse) {
+  .subject-pill, .chat-replay-link, [data-replay-path] { min-height: 44px; }
+  .footer-links { gap: 2px; }
+  .footer-links a, .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+  }
+  .rigor-big-stat { font-size: clamp(2.1rem, 13vw, 3.4rem); }
+  .data-table :is(th, td) { padding: 12px; }
+}
