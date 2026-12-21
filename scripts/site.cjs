@@ -8,6 +8,8 @@ const files = [
   'fundamentos/tutoria.html', 'fundamentos/evidencia.html',
   'assets/styles.css', 'assets/site.js', 'assets/solicitud.js',
   'assets/experiencia.css', 'assets/experiencia.js', 'assets/criterio.js',
+  'assets/lecturas.css', 'assets/img/lectura-pistas.svg',
+  'assets/img/lectura-tutoria.svg', 'assets/img/lectura-evidencia.svg',
   'assets/img/ruwa-studio-logo.jpg', 'assets/img/daniela-author.webp',
   'assets/img/daniela-evaluator.webp', 'assets/img/daniela-thinking.webp',
   'assets/img/daniela-mascota.webp', 'robots.txt', 'sitemap.xml'

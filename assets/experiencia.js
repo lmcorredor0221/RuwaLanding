@@ -245,7 +245,7 @@ function openCase(key) {
 
 function closeCase() {
   expand(false);
-  if (location.hash === '#experiencia') history.replaceState(history.state, '', '#mapa');
+  if (['#experiencia', '#tutor'].includes(location.hash)) history.replaceState(history.state, '', '#mapa');
   focusOn(opener, map);
 }
 
@@ -303,6 +303,12 @@ show('.experience-tools', true);
 opener.hidden = false;
 function followLink() {
   if (location.hash === '#experiencia') openCase('pistas');
+  if (location.hash === '#tutor') {
+    selectExample('error');
+    expand(true);
+    visit(1);
+  }
 }
 window.addEventListener('hashchange', followLink);
-followLink();
+// El salto nativo al fragmento puede retirar el foco del título durante la carga.
+window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(followLink), { once: true });
