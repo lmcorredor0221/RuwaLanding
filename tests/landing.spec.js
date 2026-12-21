@@ -101,6 +101,27 @@ test('solo los archivos públicos son accesibles y los originales retirados no s
   expect((await request.get('/api/solicitudes')).status()).toBe(503);
 });
 
+test('el modelo se explora con teclado y conecta quince temas con los recorridos de aula', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.goto('/');
+  await page.getByText('Explorar el modelo pedagógico de Daniela', { exact: false }).click();
+  await expect(page).toHaveURL(/fundamentos\/#modelo$/);
+  const sections = page.locator('#modelo details');
+  await expect(sections).toHaveCount(5);
+  for (const item of await sections.all()) {
+    await item.locator('summary').press('Enter');
+    await expect(item.locator('h3')).toHaveCount(3);
+    await expect(item.locator('.model-refs a').first()).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const { violations } = await new AxeBuilder({ page }).include('#modelo').withTags([
+    'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'
+  ]).analyze();
+  expect(violations.map(v => v.id)).toEqual([]);
+  await page.locator('#intervenir .text-link').click();
+  await expect(page.locator('[data-learning-map]')).toBeVisible();
+});
+
 test('tres materias, dos ayudas, repetición y lectura inmediata', async ({ page }) => {
   await page.goto('/');
   for (const subject of ['matematicas', 'fisica', 'lectura']) {

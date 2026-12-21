@@ -42,6 +42,15 @@ Contraste documental asistido el 21 de diciembre de 2026. Las tres piezas son le
 
 Algunos índices presentan verificaciones automáticas al rastreo. Conservar DOI y enlace alternativo. Antes de editar una conclusión, revisar el original y las correcciones, registrar fecha y responsable, actualizar el texto y su marcado y volver a comprobar las citas.
 
+## Revisión editorial de la edición para producción
+
+El 21 de diciembre de 2026 se contrastaron el modelo, las lecturas y los ejemplos con el inventario de quince dimensiones. Las cinco decisiones del [modelo pedagógico](../fundamentos/index.html#modelo) relacionan tres temas cada una con prácticas de aula, fuentes y recorridos. Las referencias a un marco educativo documentan su procedencia. La elección de los pesos, reglas, umbrales e interfaces corresponde al diseño del producto y a la configuración institucional.
+
+- Se revisaron autoría, población y contraste de las lecturas, diferencia entre acierto asistido y autonomía, y distinción entre evidencia de aula y recuperación académica.
+- La descripción de las prácticas de aula se separó de la automatización. Los materiales públicos emplean ejemplos ficticios. No se adjudican mejoras de rendimiento a Daniela.
+- La revisión es editorial y documental asistida. No implica arbitraje externo ni validación de resultados por terceros.
+- Por el cambio en estilos compartidos se aplica INTEGRATION a las nueve páginas. La comprobación adicional abre las cinco decisiones con teclado a 320 px, verifica las quince subsecciones, la accesibilidad del contenido expandido y el enlace al mapa.
+
 ## Antes y después de la salida
 
 1. Confirmar segunda lectura pedagógica, comercial y de confidencialidad. Revisar también texto alternativo, metadatos sociales, recursos y riesgo de reidentificación. No atribuir resultados a instituciones. Probar comprensión con docentes, directivos y lectores académicos antes de afirmar mejoras de conversión.

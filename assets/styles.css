@@ -2002,3 +2002,29 @@ html:not(.js-path-ready) [data-replay-path] { display: none; }
   [data-choices] { display: grid; grid-template-columns: 1fr 1fr; }
   [data-choices] button { padding-inline: 4px; }
 }
+
+/* El modelo de aula se consulta por decisión, con o sin JavaScript. */
+.model .container { max-width: 930px; }
+.model-intro { margin-bottom: 32px; font-size: .95rem; color: var(--ink-muted); }
+.model details { border-top: 1px solid var(--hairline-strong); }
+.model details:last-of-type { border-bottom: 1px solid var(--hairline-strong); }
+.model summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 2vw, 24px);
+  padding: 24px 0;
+  color: var(--navy);
+  cursor: pointer;
+  font: 600 clamp(1.3rem, 2.4vw, 1.75rem)/1.2 var(--font-display);
+  list-style: none;
+}
+.model summary::-webkit-details-marker { display: none; }
+.model summary span { font: 700 .88rem var(--font-sans); color: var(--cobalt); }
+.model summary::after { content: "+"; font: 500 1.5rem var(--font-sans); }
+.model details[open] summary::after { content: "−"; }
+.model summary:hover, .model details[open] summary { color: var(--cobalt); }
+.model-content { max-width: 74ch; margin: 0 auto; padding: 0 0 30px; }
+.model-content h3 { font-size: 1.06rem; margin: 18px 0 6px; }
+.model-refs { font-size: .88rem; color: var(--ink-muted); }
+.model .btn-group, .learning-hero > .container > .btn-group { margin-top: 26px; }
