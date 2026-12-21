@@ -128,8 +128,9 @@ test('la simulación no transmite respuestas y la salida comercial conserva el f
     document.addEventListener('ruwa:metric', event => window.metrics.push(event.detail));
   });
   await page.goto(example);
-  const pictures = page.locator('.who img, .grid-3 img[src$=".webp"]');
-  await expect(pictures).toHaveCount(6);
+  // La expansión puede acercar al viewport incluso el logotipo del pie.
+  const pictures = page.locator('img');
+  await expect(page.locator('.who img')).toHaveCount(3);
   expect(await pictures.evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0))).toBe(true);
   const requests = [];
   page.on('request', request => requests.push(request.url()));
