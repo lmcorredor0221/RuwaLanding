@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="244" viewBox="0 0 400 244" role="img" aria-labelledby="title desc">
+  <title id="title">Cinco estudiantes ante el mismo experimento</title>
+  <desc id="desc">Tres necesitan revisar la comparación, uno necesita vocabulario y de otro falta evidencia. Las acciones proceden del análisis docente.</desc>
+  <rect width="400" height="244" fill="#03254c"/>
+  <defs>
+    <g id="person">
+      <circle cy="-9" r="7"/>
+      <path d="M-13 13V9A13 10 0 0 1 13 9V13Q13 16 10 16H-10Q-13 16 -13 13Z"/>
+    </g>
+  </defs>
+  <g fill="#63e2ff">
+    <use href="#person" x="36" y="51"/><use href="#person" x="75" y="51"/><use href="#person" x="114" y="51"/>
+  </g>
+  <use href="#person" x="36" y="122" fill="#fff"/>
+  <use href="#person" x="36" y="193" fill="none" stroke="#b1d6f7" stroke-width="2"/>
+  <path d="M22 87H378M22 158H378" stroke="#366086"/>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="white">
+    <g font-weight="bold">
+      <text x="151" y="46" fill="#63e2ff">3 · Diseño experimental</text>
+      <text x="151" y="117">1 · Vocabulario</text>
+      <text x="151" y="188" fill="#c3e1fc">1 · Sin evidencia</text>
+    </g>
+    <g font-size="16" fill="#deedfc">
+      <text x="151" y="69">Comparar en grupo</text>
+      <text x="151" y="140">Apoyar la expresión</text>
+      <text x="151" y="211">Pedir otra respuesta</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,170 @@
+/* Fundamentos comparte las gráficas de portada con las tres lecturas. */
+.reading-intro { margin-bottom: 30px; }
+.reading-card img {
+  width: calc(100% + 52px);
+  max-width: none;
+  margin: -26px -26px 22px;
+  border-radius: 13px 13px 0 0;
+  background: var(--navy);
+}
+.reading-cover, .reading-layout {
+  display: grid;
+  gap: clamp(36px, 6vw, 84px);
+}
+.reading-cover {
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  align-items: center;
+}
+.reading-cover h1 { font-size: clamp(2.65rem, 4.1vw, 3.8rem); }
+.opening-plot {
+  max-width: 470px;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: white;
+  box-shadow: var(--shadow-elevated);
+}
+.opening-plot img { width: 100%; background: var(--navy); }
+.opening-plot figcaption {
+  padding: 16px 24px 20px;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.opening-plot strong { color: var(--cobalt); }
+.reading-layout {
+  grid-template-columns: 205px minmax(0, 730px);
+  align-items: start;
+  justify-content: center;
+}
+.chapters {
+  position: sticky;
+  top: calc(var(--header-h) + 36px);
+  margin-top: 48px;
+}
+.chapters a {
+  display: block;
+  padding-block: 11px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-body);
+  font-size: .92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.chapters a:is(:hover, :focus-visible) { text-decoration: underline; color: var(--cobalt); }
+.reading-body { overflow-wrap: anywhere; }
+.reading-body > h2:first-child { margin-top: 0; }
+.reading-body > p { max-width: none; }
+.reading-body strong { color: var(--navy); }
+.reading-body > h2:not(:first-child) {
+  padding-top: 36px;
+  border-top: 1px solid var(--hairline);
+}
+.classwork, .field-test, .choices {
+  margin: 32px 0;
+  font-size: 1rem;
+  line-height: 1.68;
+}
+.classwork {
+  background: var(--bg-paper);
+  border-block: 1px solid var(--hairline);
+  padding: clamp(18px, 3vw, 32px);
+}
+.classwork figcaption {
+  font: 600 clamp(1.5rem, 3vw, 1.87rem)/1.12 var(--font-display);
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: -.02em;
+}
+.classwork figcaption + p, .plot-note { color: var(--ink-muted); font-size: .94rem; }
+.plot-note { margin-top: 20px; }
+.score-plot { padding: 0; list-style: none; margin: 20px 0; }
+.score-plot li {
+  display: grid;
+  grid-template-columns: 10.5em minmax(0, 1fr) 2.5em;
+  gap: 12px;
+  align-items: center;
+  padding-block: 6px;
+}
+.score-plot strong { text-align: right; }
+.score-plot meter { width: 100%; height: 1.5em; }
+.score-plot meter::-webkit-meter-bar { background: var(--hairline); border: 0; }
+.score-plot meter::-webkit-meter-optimum-value { background: var(--cobalt); }
+.score-plot meter::-moz-meter-bar { background: var(--cobalt); }
+.dialogue p {
+  padding: 12px 18px;
+  width: fit-content;
+  max-width: 88%;
+  margin-left: auto;
+  background: white;
+  border: 1px solid var(--hairline);
+  border-radius: 16px 16px 0 16px;
+}
+.dialogue p.tutor-line {
+  margin-left: 0;
+  background: var(--bg-tint);
+  border-radius: 16px 16px 16px 0;
+  border-color: transparent;
+}
+.dialogue strong { display: block; font-size: .875rem; margin-bottom: 4px; }
+.dialogue .tutor-line strong { color: var(--cobalt); }
+.plants { width: 100%; border-collapse: collapse; }
+.plants th, .plants td {
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: right;
+}
+.plants th:first-child { text-align: left; }
+.plants thead { color: var(--cobalt); }
+.choices details { border-bottom: 1px solid var(--hairline-strong); }
+.choices summary { cursor: pointer; font-weight: 700; color: var(--cobalt); padding: 16px 0; }
+.choices summary:is(:hover,:focus-visible) { text-decoration: underline; }
+.choices details > p { margin-bottom: 18px; }
+.field-test { padding: 4px 0 4px clamp(16px, 3vw, 26px); border-left: 4px solid var(--cyan); }
+.field-test .text-link { font-size: 1rem; padding-block: 6px; }
+@media (max-width: 950px) {
+  .reading-layout { grid-template-columns: minmax(0, 730px); gap: 0; }
+  .chapters { position: static; margin-top: 32px; }
+  .chapters div { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .chapters a { border-top: 0; text-decoration: underline; }
+}
+@media (max-width: 800px) {
+  .reading-cover { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .reading-cover h1 { font-size: clamp(2.25rem, 7vw, 3rem); }
+  .opening-plot figcaption { padding: 14px 18px; }
+  .reading-card { padding: 22px; }
+  .reading-card img { width: calc(100% + 44px); margin: -22px -22px 20px; }
+}
+@media (min-width: 665px) and (max-width: 1040px) {
+  .reading-intro + .grid-3 { grid-template-columns: 1fr; }
+  .reading-card {
+    display: grid;
+    grid-template-columns: minmax(260px, 40%) 1fr;
+    align-items: center;
+    column-gap: 24px;
+    padding: 22px;
+  }
+  .reading-card img {
+    width: 100%;
+    margin: 0;
+    grid-row: 1 / 5;
+    border-radius: var(--radius-sm);
+  }
+  .reading-card .text-link { justify-self: start; }
+}
+@media (max-width: 540px) {
+  .reading-cover .byline { text-wrap: balance; }
+  .score-plot li { grid-template-columns: 1fr auto; gap: 0; }
+  .score-plot meter { grid-row: 2; grid-column: 1 / -1; }
+  .dialogue p { max-width: 96%; padding: 10px 13px; }
+  .classwork { padding: 20px 0; background: transparent; }
+  .plants { font-size: .94rem; }
+  .plants th, .plants td { padding: 10px 3px; }
+}
+@media (max-height: 500px) {
+  .chapters { position: static; }
+}
+@media print {
+  .chapters { display: none; }
+  .reading-layout { display: block; }
+  .classwork, .field-test { break-inside: avoid; }
+}

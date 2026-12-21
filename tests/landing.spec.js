@@ -80,7 +80,12 @@ test('rutas, anclas, referencias numeradas y mapa del sitio', async ({ page, req
       for (const doi of result.citations) studies.add(doi);
     }
   }
-  expect(studies.size).toBe(7);
+  expect(studies).toEqual(new Set([
+    '10.1073/pnas.2422633122', '10.1073/pnas.2518204122', '10.1007/s10648-010-9127-6',
+    '10.1038/s41598-025-97652-6', '10.1207/s15516709cog2504_1',
+    '10.1007/s11092-008-9068-5', '10.3102/003465430298487', '10.1145/3706598.3713778',
+    '10.1207/S15324818AME1403_2'
+  ].map(doi => 'https://doi.org/' + doi)));
   expect(titles.size).toBe(9);
   expect(new Set(targets.map(([path]) => path))).toEqual(new Set(routes));
   for (const [target, anchor] of targets) if (anchor) expect(ids.get(target), target).toContain(anchor);

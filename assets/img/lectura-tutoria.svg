@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="244" viewBox="0 0 400 244" role="img" aria-labelledby="title desc">
+  <title id="title">¿Qué significa perder tres litros por minuto?</title>
+  <desc id="desc">El tanque contiene 15 litros al inicio, 12 después de un minuto, 9 después de dos y 6 después de tres minutos.</desc>
+  <rect width="400" height="244" fill="#03254c"/>
+  <g stroke="#90b2d4" stroke-opacity=".35" stroke-dasharray="3 5">
+    <path d="M49 48H368M49 90H368M49 132H368M49 174H368M65 48V187M163 48V187M261 48V187M359 48V187"/>
+  </g>
+  <path d="M65 48H163V90" fill="none" stroke="white" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M65 48L359 174" stroke="#63e2ff" stroke-width="4"/>
+  <g stroke="#63e2ff" stroke-width="3" fill="#03254c">
+    <circle cx="65" cy="48" r="6"/><circle cx="163" cy="90" r="6"/>
+    <circle cx="261" cy="132" r="6"/><circle cx="359" cy="174" r="6"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="white">
+    <text x="18" y="26" fill="#b1d6f7">Litros</text>
+    <g text-anchor="end">
+      <text x="39" y="54">15</text><text x="39" y="96">12</text><text x="39" y="138">9</text><text x="39" y="180">6</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="65" y="208">0</text><text x="163" y="208">1</text><text x="261" y="208">2</text><text x="359" y="208">3</text>
+      <text x="114" y="36">1 min</text>
+    </g>
+    <text x="178" y="74" font-weight="bold" fill="#63e2ff" font-size="22">−3 L</text>
+    <text x="375" y="232" text-anchor="end" fill="#b1d6f7">Minutos</text>
+  </g>
+</svg>
