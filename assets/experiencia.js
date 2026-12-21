@@ -57,13 +57,15 @@ function visit(index) {
   metric();
 }
 
-function summary(status, title, reason, short) {
+function summary(status, title, reason, short, impact = '') {
   write('[data-status]', status);
   write('[data-title]', title);
   write('[data-reason]', reason);
   write('.glance strong', title);
   write('.glance strong + span', short);
-  write('[data-live]', [status, title, short, reason].join('. '));
+  // Al validar, el foco pasa al panel y NVDA ya lee su contenido completo.
+  const announcement = step === 2 ? [title, short, impact] : [status, title, short];
+  write('[data-live]', approved && step === 2 ? '' : announcement.filter(Boolean).join('. '));
 }
 
 // Las opciones se crean una sola vez para conservar el foco al editar.
@@ -72,34 +74,38 @@ function buildRows() {
   examples.pistas.forEach((_, index) => {
     const row = document.createElement('div');
     row.className = 'row';
-    row.setAttribute('role', 'group');
+    row.setAttribute('role', 'radiogroup');
     const name = 'Taller ' + (index + 1);
     row.setAttribute('aria-label', name);
     const label = document.createElement('span');
+    label.setAttribute('aria-hidden', 'true');
     const prefix = document.createElement('span');
     prefix.className = 'full';
     prefix.textContent = 'Taller ';
     label.append(prefix, String(index + 1));
     row.append(label);
     categories.forEach((category, choice) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.title = category + ' · ' + weights[choice] + ' puntos';
-      button.setAttribute('aria-label', name + ', ' + category.toLowerCase() + ', ' + weights[choice] + ' puntos');
-      if (choice === 4) button.className = 'bad';
+      const option = document.createElement('label');
+      option.className = choice === 4 ? 'pick bad' : 'pick';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'resultado-' + index;
+      radio.value = choice;
+      radio.setAttribute('aria-label', category + ', ' + weights[choice] + ' puntos');
       const mark = document.createElement('span');
       mark.setAttribute('aria-hidden', 'true');
-      button.append(mark);
-      button.addEventListener('click', () => {
-        if (values[index] === choice) return;
+      option.append(radio, mark);
+      radio.addEventListener('change', () => {
+        if (!radio.checked || values[index] === choice) return;
         values[index] = choice;
         clearProgress(true);
         render();
       });
-      row.append(button);
+      row.append(option);
     });
     const points = document.createElement('span');
     points.className = 'points';
+    points.setAttribute('aria-hidden', 'true');
     row.append(points);
     rows.append(row);
   });
@@ -113,8 +119,8 @@ function renderMatrix(d) {
   show('.placeholder', !hasData);
   show('.gauges', hasData);
   all('.row').forEach((row, index) => {
-    row.querySelectorAll('button').forEach((button, choice) => {
-      button.setAttribute('aria-pressed', choice === values[index]);
+    row.querySelectorAll('input').forEach((radio, choice) => {
+      radio.checked = choice === values[index];
     });
     row.querySelector('.points').textContent = weights[values[index]] ?? '';
   });
@@ -191,8 +197,7 @@ function renderClosure(d) {
   write('[data-impact]', result.reason);
   show('[data-approve]', result.needsApproval);
   summary('Mapa · ' + (result.closed ? 'Criterio verificado' : 'En seguimiento'), title, reason,
-    'Comprobaciones ' + count + ' · Nota ' + note);
-  find('[data-live]').textContent += ' ' + result.reason;
+    'Comprobaciones ' + count + ' · Nota ' + note, result.reason);
 }
 
 function render() {
@@ -272,6 +277,7 @@ find('[data-next]').addEventListener('click', () => {
 find('[data-reveal]').addEventListener('click', () => {
   hint = !hint;
   renderSupport(diagnose(values));
+  if (hint) write('[data-live]', find('#orientacion div:not([hidden]) p').textContent);
 });
 all('[data-proof]').forEach(button => button.addEventListener('click', () => {
   if (proof === button.dataset.proof) return;
