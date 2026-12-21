@@ -1,5 +1,7 @@
 # Evolución de la landing de Daniela
 
+El [caso individual interactivo](experiencias-aprendizaje.md) amplía el mapa con la matriz, las opciones de refuerzo y la comprobación del cierre.
+
 Revisión local del 21 de diciembre de 2026 en `RuwaLanding`. Base `87f10e0`. Implementación `d99689027e6a44c71a70a69c015f8a0542337d93` en `codex/ruwa-daniela-fundamentos`. El lote se limita a la landing y a su recepción comercial. La aplicación académica y sus bases permanecen fuera del alcance.
 
 ## Qué cambió para cada visitante

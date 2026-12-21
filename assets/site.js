@@ -18,7 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("piloto")) metric("pilot_view");
   document.addEventListener("click", event => {
     if (!event.target.closest('a[href$="solicitar-demo.html"], a[href="#solicitud"]')) return;
-    metric("demo_click", event.target.closest(".site-header") ? "cabecera" :
+    metric("demo_click", event.target.closest("#experiencia") ? "experiencia" :
+      event.target.closest(".site-header") ? "cabecera" :
       event.target.closest(".site-footer") ? "pie" : "contenido");
   });
   const request = document.querySelector("[data-demo-form]");
@@ -336,8 +337,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     buttons.forEach(button => {
       button.addEventListener("click", () => {
+        const changed = button.getAttribute("aria-pressed") !== "true";
         select(button.getAttribute("aria-controls"));
         metric("product_example");
+        if (changed) map.dispatchEvent(new Event("ruwa:map-change"));
       });
     });
     select(buttons[0].getAttribute("aria-controls"));
