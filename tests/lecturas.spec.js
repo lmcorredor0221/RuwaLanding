@@ -45,6 +45,30 @@ test('desde las lecturas se puede reproducir cada decisión en el ejemplo de Dan
   }
 });
 
+test('el mapa acepta la primera pulsación mientras carga la matriz y mantiene la elección', async ({ page }) => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/criterio.js', async route => {
+    await pending;
+    await route.fallback();
+  });
+  try {
+    const loading = page.waitForRequest('**/criterio.js');
+    await page.goto('/productos/daniela.html#mapa', { waitUntil: 'commit' });
+    await loading;
+    const button = page.locator('[aria-controls="caso-pendiente"]');
+    await expect(button).toBeVisible();
+    await button.press('Enter');
+    await expect(page.locator('#caso-pendiente')).toBeVisible();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-open-case]')).toBeHidden();
+  } finally {
+    release();
+  }
+  await page.locator('[data-open-case]').click();
+  await expect(page.locator('[data-example=pendiente]')).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('ejemplos y opciones de aula legibles con teclado a 320 px y sin JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({
     baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 750 }

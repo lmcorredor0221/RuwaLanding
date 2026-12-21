@@ -1877,6 +1877,8 @@ p:last-child {
 .breadcrumb { flex-wrap: wrap; }
 .nav-link { padding-inline: 9px; font-size: .875rem; }
 .nav-cta-wrap .btn { font-size: .875rem; }
+/* Reservar el espacio sin ofrecer controles mientras se analiza la página. */
+html.nav-ready .learning-map:not(.map-ready) [data-choices] { visibility: hidden; }
 html:not(.nav-ready) [data-choices],
 html.nav-ready .learning-map:not(.map-ready) [data-case]:not(:first-child),
 html:not(.nav-ready) .socratic-demo :is(.subject-pills, .mode-tabs, [data-chat-replay]),
