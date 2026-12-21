@@ -18,6 +18,13 @@ Base de RuwaLanding `3f1c503`. El cambio busca explicar el fundamento, mostrar u
 
 Se conservaron los [antecedentes bibliográficos](landing-daniela.md) y se revisaron dos referencias nuevas. [Chi et al. (2001)](https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog2504_1) estudian tutorías entre personas. [Abedi y Lord (2001)](https://www.tandfonline.com/doi/abs/10.1207/S15324818AME1403_2) analizan la complejidad lingüística de problemas matemáticos en octavo. Los diálogos y la aplicación al caso de ciencias son propuestas editoriales de Ruwa. Ningún gráfico representa resultados de impacto del producto.
 
+## Comprobación del enlace al mapa con carga lenta
+
+En la validación pública de `9d2ed86`, una pulsación inmediata sobre «Sin evidencia» llegó antes de que el controlador del mapa estuviera activo. Al demorar la descarga de `criterio.js` se reprodujo la pérdida de la primera pulsación. El mismo recorrido funcionó al esperar a que terminara la descarga.
+
+- **FOCAL**. Retener el módulo de la matriz hasta seleccionar el caso con teclado, comprobar la respuesta y confirmar que se conserva al habilitar el caso individual.
+- **INTEGRATION**. El arranque de los controles se comparte con las nueve páginas. Verificar menú, mapa, práctica guiada, formulario, opciones sin scripts, enlaces, foco y accesibilidad con el paquete completo. Repetir en producción con solicitudes de lectura y envío de formulario simulado.
+
 ## Verificación local
 
 - Con `npm run build` y `$env:CI='true'` seguido de `npm test` pasaron 4 pruebas de Node y 36 de navegador. El paquete se verificó en Chromium con 255 enlaces internos, correspondencia entre citas y nueve DOI, controles automatizados de accesibilidad, lectura sin JavaScript, teclado, formulario y experiencias.

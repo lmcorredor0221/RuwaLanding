@@ -7,8 +7,11 @@
 // Antes del primer dibujo reservar la altura del menú compacto y del caso inicial.
 // Si el script no carga, el HTML muestra todos los enlaces y los cuatro casos.
 document.documentElement.classList.add("nav-ready");
-document.addEventListener("DOMContentLoaded", () => {
+// Este script se carga en el encabezado. Al terminar de analizar el HTML ya
+// podemos activar el mapa, aunque la matriz siga esperando su módulo.
+document.addEventListener("readystatechange", () => {
   "use strict";
+  if (document.readyState !== "interactive") return;
 
   // Eventos locales. Únicamente etiquetas fijas, sin URL, campos ni almacenamiento.
   function metric(name, location = "contenido") {
