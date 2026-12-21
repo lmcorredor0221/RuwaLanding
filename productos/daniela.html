@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/experiencia.css">
+  <script type="module" src="../assets/experiencia.js"></script>
   <link rel="canonical" href="https://www.ruwastudio.co/productos/daniela.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Daniela · Tutor de IA y Mapa de aprendizaje | Ruwa Studio">
@@ -101,7 +103,173 @@
                 <p>Cuando la tarea sigue abierta o la respuesta es insuficiente, conviene observar otro intento. Una entrega pendiente no equivale a una respuesta incorrecta.</p>
               </section>
           </div>
+          <button type="button" class="btn btn-secondary" data-open-case aria-controls="experiencia" aria-expanded="false" hidden>Probar un caso individual ↓</button>
           <a class="text-link" href="../fundamentos/evidencia.html">Cómo pasar del mapa a la clase →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" aria-labelledby="titulo-experiencia">
+      <div class="container">
+        <div class="experience-intro">
+          <div>
+            <p class="kicker">Daniela &nbsp; / &nbsp; Caso ficticio</p>
+            <h2 id="titulo-experiencia" tabindex="-1">¿Qué hay detrás de un acierto?</h2>
+          </div>
+          <div class="experience-tools" hidden>
+            <button type="button" data-reset><span aria-hidden="true">↺</span> Reiniciar</button>
+            <button type="button" data-close>Cerrar <span aria-hidden="true">×</span></button>
+          </div>
+        </div>
+        <p data-static>Cuatro aciertos, tres de ellos con pistas, pueden indicar que conviene comprobar la autonomía.
+          El docente puede proponer otra expresión y pedir que se explique cada paso.
+          <a href="../fundamentos/pistas.html">Leer el ejemplo con sus fuentes</a>.</p>
+
+        <div data-interactive hidden>
+          <p class="intro-line">Cambie las pistas y descubra qué conviene practicar después.</p>
+          <div class="cases" role="group" aria-label="Escenarios ficticios">
+            <span>Probar un caso</span>
+            <button type="button" data-example="pistas">Con pistas</button>
+            <button type="button" data-example="error">Error recurrente</button>
+            <button type="button" data-example="combinado">Apoyo combinado</button>
+            <button type="button" data-example="autonomia">Más autonomía</button>
+            <button type="button" data-example="pendiente">Sin evidencia</button>
+          </div>
+          <div class="workspace" id="pasos">
+            <nav class="steps" aria-label="Etapas del caso individual">
+              <button type="button" data-step="0"><b>1</b> Matriz de dominio</button>
+              <button type="button" data-step="1"><b>2</b> <span>Refuerzo<span class="wide"> personalizado</span></span></button>
+              <button type="button" data-step="2"><b>3</b> <span><span class="wide">Comprobar el </span>cierre</span></button>
+            </nav>
+            <div class="stage">
+              <div class="work">
+                <p class="kicker" data-context></p>
+                <h3 id="actividad" tabindex="-1"></h3>
+                <a class="glance" href="#decision"><span><strong></strong><span></span></span><span aria-hidden="true">↓</span></a>
+
+                <div data-panel="0">
+                  <div data-evidence>
+                    <p class="hint">Elija el resultado de cada taller. <span class="full">El cálculo cambia al instante.</span><span class="mobile">0 a 3 indican pistas usadas al acertar.</span></p>
+                    <div class="matrix">
+                      <div class="matrix-head" aria-hidden="true">
+                        <span><span class="full">Taller</span><span class="mobile">T.</span></span>
+                        <span><span class="full">Sin pistas</span><span class="mobile">0</span></span>
+                        <span>1<span class="full"> pista</span></span><span>2<span class="full"> pistas</span></span>
+                        <span>3<span class="full"> pistas</span></span><span>Error</span><span>Pts.</span>
+                      </div>
+                      <div data-rows></div>
+                    </div>
+                  </div>
+                  <div class="placeholder" hidden>
+                    <img src="../assets/img/daniela-thinking.webp" width="110" height="110" alt="">
+                    <p><strong>Falta una entrega.</strong> El docente necesita una respuesta publicada que pueda asociar a este criterio antes de decidir qué apoyo ofrecer.</p>
+                  </div>
+                  <details>
+                    <summary>¿Cómo se calcula y cuándo hay brecha?</summary>
+                    <p data-calculation></p>
+                    <p data-autonomy></p>
+                    <p><strong>Pesos del ejemplo.</strong> Cada acierto aporta 100, 85, 70 o 50 puntos según use de cero a tres pistas. Un error aporta 0.</p>
+                    <p>Se consideran hasta cinco resultados recientes del mismo criterio. Cada fila representa una pregunta calificada y publicada en un taller distinto. Se requieren tres evidencias de al menos dos talleres.</p>
+                    <p>Un último error, errores en dos talleres distintos y dominio inferior al 75 % indican brecha. Por debajo del 40 % se prioriza el apoyo combinado. Sin errores y con ayuda repetida, una autonomía inferior al 50 % invita a comprobarla.</p>
+                    <p>Los parámetros pueden variar por materia y periodo. El dominio y la nota se calculan por separado.</p>
+                  </details>
+                </div>
+
+                <div data-panel="1" hidden>
+                  <p data-motivation></p>
+                  <div class="activity">
+                    <p class="kicker" data-resource></p>
+                    <p class="math" data-expression></p>
+                    <p data-prompt></p>
+                    <button type="button" class="btn btn-secondary" data-reveal aria-expanded="false" aria-controls="orientacion"></button>
+                    <div id="orientacion" class="task" hidden>
+                      <div data-tutor>
+                        <strong>Daniela pregunta</strong>
+                        <p>Si escribes (x − 4) tres veces, ¿cuántas veces aparece el −4? ¿Qué cambia en tu expresión?</p>
+                        <p><strong>El estudiante revisa</strong> · Aparece tres veces. Ahora veo que queda 3x − 12.</p>
+                      </div>
+                      <div data-rubric>
+                        <strong>Qué buscar en la respuesta</strong>
+                        <p>El estudiante obtiene 2x + 10 y explica que el 2 multiplica a los dos términos. Si la pista revela ese paso, conviene observar otro intento.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <p data-combined><strong>Después del tutor</strong> · Un taller nuevo pide desarrollar 2(x + 5) y justificar cada producto.</p>
+                </div>
+
+                <div data-panel="2" hidden>
+                  <p class="hint">Pruebe desenlaces alternativos. Cada uno sustituye al anterior.</p>
+                  <div role="group" aria-label="Elegir la evidencia de comprobación">
+                    <button type="button" class="option" data-proof="assisted"><span><b>Acierta con tres pistas</b><span data-correct></span>. La última pista señala qué multiplicar.</span></button>
+                    <button type="button" class="option" data-proof="independent"><span><b>Resuelve y explica sin pistas</b><span data-correct></span>. Explica por qué el factor multiplica ambos términos.</span></button>
+                    <button type="button" class="option" data-proof="unmet"><span><b>Persiste el error</b><span data-wrong></span>. Multiplica solo el primer término.</span></button>
+                    <button type="button" class="option" data-proof="class"><span><b>El docente valida en clase</b>Resuelve un caso equivalente de forma autónoma. Falta asignar puntos.</span></button>
+                  </div>
+                  <div class="task" data-policy>
+                    <label for="recuperacion">Política de recuperación del ejemplo</label>
+                    <select id="recuperacion">
+                      <option value="teacher">Con validación docente</option>
+                      <option value="auto">Automática hasta el mínimo</option>
+                      <option value="observe">Solo observar</option>
+                    </select>
+                  </div>
+                  <details>
+                    <summary>¿Qué se exige para cerrar y recuperar?</summary>
+                    <p>Este ejemplo exige una comprobación diferente, válida y sin ayuda sustantiva. La institución puede requerir de una a tres. La práctica guiada no se suma a esas comprobaciones.</p>
+                    <p data-grade-rule></p>
+                  </details>
+                </div>
+                <button type="button" class="back" data-back hidden></button>
+              </div>
+
+              <aside id="decision" tabindex="-1" aria-label="Interpretación de la evidencia">
+                <div class="who">
+                  <img src="../assets/img/daniela-thinking.webp" alt="" width="46" height="46">
+                  <img src="../assets/img/daniela-author.webp" alt="" width="46" height="46" hidden>
+                  <img src="../assets/img/daniela-evaluator.webp" alt="" width="46" height="46" hidden>
+                  <div><strong>Daniela</strong><span data-phase></span></div>
+                </div>
+                <div class="gauges">
+                  <div class="readout">Dominio ponderado <strong data-score></strong></div>
+                  <div class="track" aria-hidden="true"><i></i></div>
+                  <div class="readout">Autonomía en los aciertos <strong data-independence></strong></div>
+                  <div class="track" aria-hidden="true"><i></i></div>
+                </div>
+                <div class="verdict">
+                  <p class="over" data-status></p>
+                  <h4 data-title></h4>
+                  <p data-reason></p>
+                  <p data-guidance hidden></p>
+                  <div data-closure hidden>
+                    <div class="counter">Comprobaciones válidas <strong data-count></strong></div>
+                    <p class="over">Nota del taller · Escala de 0 a 5</p>
+                    <p class="grade" data-grade></p>
+                    <p data-impact></p>
+                    <button type="button" data-approve hidden>Simular validación docente</button>
+                  </div>
+                </div>
+                <button class="btn" data-next type="button"></button>
+                <p class="sidenote" hidden>Este ejemplo no envía tareas ni genera notas.</p>
+                <a class="btn" data-finish href="../solicitar-demo.html" hidden>Solicitar una demo →</a>
+              </aside>
+            </div>
+          </div>
+          <p class="sr-only" role="status" aria-atomic="true" data-live></p>
+          <div class="byline">
+            <span>Simulación de un estudiante. No guarda datos ni modifica calificaciones.</span>
+            <button type="button" data-close>Volver al mapa ↑</button>
+          </div>
+        </div>
+        <div class="sell">
+          <div>
+            <p class="kicker">Para su institución</p>
+            <h3>¿Cómo se vería en su asignatura?</h3>
+            <p>En 30 minutos revisamos una actividad, las ayudas permitidas y la evidencia que su equipo necesita para decidir.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="../solicitar-demo.html">Solicitar una demo</a>
+            <a class="text-link" href="../para-instituciones.html#medicion">Cómo medirlo en un piloto →</a>
+          </div>
         </div>
       </div>
     </section>
