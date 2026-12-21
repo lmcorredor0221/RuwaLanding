@@ -37,8 +37,16 @@ test('desde las lecturas se puede reproducir cada decisión en el ejemplo de Dan
       await expect(page.locator('[data-score]')).toHaveText('81,25 %');
       await expect(page.locator('[data-independence]')).toHaveText('25 %');
     } else {
+      // El salto nativo a #mapa sitúa el foco al finalizar la navegación.
+      // La prueba siguiente cubre por separado la selección durante la carga.
+      await page.waitForURL('**/productos/daniela.html#mapa');
+      await expect(page.locator('#mapa')).toBeFocused();
       await expect(page.locator('#caso-error')).toContainText('Tres de cinco');
-      await page.locator('[aria-controls="caso-pendiente"]').press('Enter');
+      for (const key of ['error', 'ayuda', 'intento', 'pendiente']) {
+        await page.keyboard.press('Tab');
+        await expect(page.locator('[aria-controls="caso-' + key + '"]')).toBeFocused();
+      }
+      await page.keyboard.press('Enter');
       await expect(page.locator('#caso-pendiente')).toBeVisible();
     }
     await page.goto('/fundamentos/#lecturas');
