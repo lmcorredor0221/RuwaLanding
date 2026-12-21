@@ -1,11 +1,29 @@
 /* ==========================================================================
    Ruwa Studio — Interacción mínima y accesible (WCAG 2.2 AA)
    1. Navegación móvil accesible (aria-expanded, Escape, foco)
-   2. Comparador real en el Hero: Daniela (pista socrática) vs IA genérica
-   3. Validación accesible del formulario de demo
+   2. Ejemplos de práctica guiada y respuesta directa
+   3. Mapa de aprendizaje
    ========================================================================== */
-(function () {
+// Antes del primer dibujo reservar la altura del menú compacto y del caso inicial.
+// Si el script no carga, el HTML muestra todos los enlaces y los cuatro casos.
+document.documentElement.classList.add("nav-ready");
+document.addEventListener("DOMContentLoaded", () => {
   "use strict";
+
+  // Eventos locales. Únicamente etiquetas fijas, sin URL, campos ni almacenamiento.
+  function metric(name, location = "contenido") {
+    document.dispatchEvent(new CustomEvent("ruwa:metric", { detail: { name, location } }));
+  }
+  if (document.querySelector("article.reading")) metric("article_open");
+  if (document.getElementById("piloto")) metric("pilot_view");
+  document.addEventListener("click", event => {
+    if (!event.target.closest('a[href$="solicitar-demo.html"], a[href="#solicitud"]')) return;
+    metric("demo_click", event.target.closest(".site-header") ? "cabecera" :
+      event.target.closest(".site-footer") ? "pie" : "contenido");
+  });
+  const request = document.querySelector("[data-demo-form]");
+  request?.addEventListener("input", () => metric("form_start"), { once: true });
+  request?.addEventListener("ruwa:form-error", () => metric("form_error"));
 
   // 1. Menú móvil accesible
   const toggleBtn = document.querySelector("[data-menu-toggle]");
@@ -38,6 +56,7 @@
   // 2. Chat interactivo y animado de Daniela en el Hero (3 frentes: Matemáticas, Física, Lectura)
   const demoRoot = document.querySelector("[data-socratic-demo]");
   if (demoRoot) {
+    demoRoot.classList.add("chat-ready");
     const scenarios = {
       matematicas: {
         daniela: {
@@ -63,7 +82,7 @@
               text: "Exacto. Corregiste tú mismo la propiedad distributiva y llegaste a x = 10."
             }
           ],
-          note: "<strong>Registro para el docente:</strong> tropiezo en propiedad distributiva · superado con 1 pista."
+          note: "<strong>Para el docente</strong> · Corrigió la distribución con una pista. ¿Podrá aplicarla en otra expresión?"
         },
         generic: {
           messages: [
@@ -74,11 +93,11 @@
             },
             {
               role: "generic",
-              sender: "IA genérica · Respuesta directa",
-              text: "La respuesta es x = 10. Paso 1: 3x − 12 = 18. Paso 2: 3x = 30. Paso 3: x = 10. Copia este procedimiento."
+              sender: "Respuesta directa",
+              text: "La respuesta es x = 10. Paso 1: 3x − 12 = 18. Paso 2: 3x = 30. Paso 3: x = 10."
             }
           ],
-          note: "<strong>Qué ocurre en el aula:</strong> el estudiante copia el resultado en 5 segundos sin revisar su error ni dejar evidencia real al docente."
+          note: "<strong>Para el docente</strong> · Con el resultado a la vista, aún falta observar cómo distribuiría el factor."
         }
       },
       fisica: {
@@ -105,7 +124,7 @@
               text: "Correcto. Conectaste el signo negativo con el frenado en lugar de adivinar la opción."
             }
           ],
-          note: "<strong>Registro para el docente:</strong> criterio de signo en cinemática · comprendido con 1 pista."
+          note: "<strong>Para el docente</strong> · Revisó el signo con ayuda. Pídale explicar otro cambio de velocidad."
         },
         generic: {
           messages: [
@@ -116,11 +135,11 @@
             },
             {
               role: "generic",
-              sender: "IA genérica · Respuesta directa",
+              sender: "Respuesta directa",
               text: "Marca −5 m/s². Fórmula: a = (0 − 20) / 4 = −5 m/s²."
             }
           ],
-          note: "<strong>Qué ocurre en el aula:</strong> resuelve el ejercicio puntual pero no construye criterio sobre vectores ni signos en cinemática."
+          note: "<strong>Para el docente</strong> · Hay un resultado. ¿Cómo eligió el signo de la aceleración?"
         }
       },
       lectura: {
@@ -147,7 +166,7 @@
               text: "Esa es la tesis. Ahora escríbela con tus palabras y busca dos argumentos del texto que la respalden."
             }
           ],
-          note: "<strong>Registro para el docente:</strong> identificación de tesis · proceso propio de lectura verificado."
+          note: "<strong>Para el docente</strong> · Identificó una tesis con apoyo. Pruebe ahora con un párrafo distinto."
         },
         generic: {
           messages: [
@@ -158,11 +177,11 @@
             },
             {
               role: "generic",
-              sender: "IA genérica · Respuesta directa",
+              sender: "Respuesta directa",
               text: "Aquí tienes el resumen listo para entregar: El ensayo sostiene que la energía solar es viable gracias a la caída de costos de almacenamiento..."
             }
           ],
-          note: "<strong>Qué ocurre en el aula:</strong> sustituye la comprensión lectora e impide que el docente evalúe el razonamiento propio del estudiante."
+          note: "<strong>Para el docente</strong> · Pídale justificar la tesis con una frase del texto."
         }
       }
     };
@@ -201,7 +220,8 @@
       return wrap;
     };
 
-    const playConversation = () => {
+    const playConversation = (animate = true) => {
+      replayBtn.textContent = animate && !prefersReduced ? "Mostrar todo" : "Repetir chat ↻";
       clearTimers();
       const payload = scenarios[currentSubject][currentMode];
       const isGeneric = currentMode === "generic";
@@ -215,7 +235,7 @@
 
       modeTabs.forEach((tab) => {
         tab.setAttribute(
-          "aria-selected",
+          "aria-pressed",
           String(tab.getAttribute("data-mode") === currentMode)
         );
       });
@@ -224,7 +244,7 @@
       noteEl.innerHTML = payload.note;
       noteEl.classList.toggle("is-generic", isGeneric);
 
-      if (prefersReduced) {
+      if (prefersReduced || !animate) {
         typingEl.hidden = true;
         noteEl.classList.remove("is-hidden-note");
         payload.messages.forEach((msg) => {
@@ -249,7 +269,7 @@
                 msg.role === "student"
                   ? "Estudiante responde"
                   : msg.role === "generic"
-                    ? "IA genérica genera respuesta"
+                    ? "Preparando respuesta"
                     : "Daniela formula una pista";
               typingEl.hidden = false;
             }, typingStart)
@@ -275,6 +295,7 @@
       activeTimers.push(
         window.setTimeout(() => {
           typingEl.hidden = true;
+          replayBtn.textContent = "Repetir chat ↻";
           noteEl.classList.remove("is-hidden-note");
         }, elapsed - 260)
       );
@@ -295,44 +316,32 @@
     });
 
     if (replayBtn) {
-      replayBtn.addEventListener("click", playConversation);
+      replayBtn.addEventListener("click", () => playConversation(!noteEl.classList.contains("is-hidden-note")));
     }
 
-    playConversation();
+    playConversation(false);
   }
 
-  // 3. Validación accesible del formulario de solicitud de demo
-  const demoForm = document.querySelector("[data-demo-form]");
-  if (demoForm) {
-    const statusBox = document.getElementById("estado-formulario");
-
-    demoForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const nombre = demoForm.querySelector("#nombre").value.trim();
-      const correo = demoForm.querySelector("#correo").value.trim();
-      const institucion = demoForm.querySelector("#institucion").value.trim();
-      const rol = demoForm.querySelector("#rol").value;
-
-      if (!nombre || !correo || !institucion || !rol) {
-        statusBox.className = "form-status is-visible is-error";
-        statusBox.textContent =
-          "Por favor completa tu nombre, correo institucional, institución y rol para agendar la demostración.";
-        statusBox.focus();
-        return;
-      }
-
-      statusBox.className = "form-status is-visible is-success";
-      statusBox.innerHTML =
-        "<strong>Solicitud registrada.</strong> Gracias, " +
-        nombre.replace(/</g, "&lt;") +
-        ". Nuestro equipo revisará el contexto de " +
-        institucion.replace(/</g, "&lt;") +
-        " y te escribirá a " +
-        correo.replace(/</g, "&lt;") +
-        " en menos de un día hábil con opciones de horario para una sesión de 30 minutos.";
-      demoForm.reset();
-      statusBox.focus();
+  // 3. Casos independientes del mapa. Sin JavaScript se leen los cuatro.
+  const map = document.querySelector("[data-learning-map]");
+  if (map) {
+    const controls = map.querySelector("[data-choices]");
+    const buttons = controls.querySelectorAll("button");
+    const cases = map.querySelectorAll("[data-case]");
+    const select = (key) => {
+      cases.forEach(item => { item.hidden = item.id !== key; });
+      buttons.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.getAttribute("aria-controls") === key));
+      });
+    };
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        select(button.getAttribute("aria-controls"));
+        metric("product_example");
+      });
     });
+    select(buttons[0].getAttribute("aria-controls"));
+    map.classList.add("map-ready");
   }
 
   // 4. Micro-interacción sobria: dibujo del recorrido cian al entrar en viewport + botón repetir
@@ -374,4 +383,4 @@
       }
     }
   }
-})();
+});

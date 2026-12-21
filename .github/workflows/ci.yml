@@ -72,3 +72,9 @@ jobs:
           test "$status" = 403
           status=$(curl -sS -X POST -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/)
           test "$status" = 405
+      - name: Check inbox and public artifact
+        run: |
+          npm ci --prefix api
+          npm run build
+          npx playwright install --with-deps chromium
+          npm test

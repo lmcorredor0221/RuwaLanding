@@ -4,18 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Solicitar una demo — Ruwa Studio</title>
-  <meta name="description" content="Agenda una demostración de 30 minutos de Daniela con el equipo de Ruwa Studio para evaluar un piloto en tu colegio o universidad.">
+  <meta name="description" content="Solicite una demostración de 30 minutos de Daniela con el equipo de Ruwa Studio para evaluar un piloto en tu colegio o universidad.">
+  <script src="assets/site.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="canonical" href="https://www.ruwastudio.co/solicitar-demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Solicitar una demo — Ruwa Studio">
+  <meta property="og:description" content="Solicite una demostración de 30 minutos de Daniela con el equipo de Ruwa Studio para evaluar un piloto en tu colegio o universidad.">
+  <meta property="og:url" content="https://www.ruwastudio.co/solicitar-demo.html">
+  <meta property="og:image" content="https://www.ruwastudio.co/assets/img/ruwa-studio-logo.jpg">
+  <meta property="og:image:alt" content="Ruwa Studio">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="index.html" aria-label="Ruwa Studio — Ir a inicio">
+      <a class="brand-link" href="index.html" aria-label="Ruwa Studio, Herramientas para pensar, ir al inicio">
         <span class="brand-logo-wrap">
           <img src="assets/img/ruwa-studio-logo.jpg" alt="Ruwa Studio" width="1024" height="682" fetchpriority="high">
         </span>
@@ -34,13 +43,14 @@
       <nav id="navegacion-principal" class="primary-nav" aria-label="Navegación principal">
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html">Inicio</a></li>
-          <li><a class="nav-link" href="productos/daniela.html">Productos</a></li>
+          <li><a class="nav-link" href="productos/daniela.html">Daniela</a></li>
           <li><a class="nav-link" href="para-instituciones.html">Para instituciones</a></li>
+          <li><a class="nav-link" href="fundamentos/">Fundamentos</a></li>
           <li><a class="nav-link" href="nosotros.html">Nosotros</a></li>
         </ul>
         <div class="nav-cta-wrap">
           <a class="btn btn-secondary" href="https://daniela.ruwastudio.co/">Ingresar a Daniela</a>
-          <a class="btn btn-primary" href="solicitar-demo.html" aria-current="page">Solicitar una demo</a>
+          <a class="btn btn-primary" href="#solicitud" aria-current="page">Solicitar una demo</a>
         </div>
       </nav>
     </div>
@@ -57,41 +67,46 @@
 
         <h1 id="titulo-demo">Solicitar una demo de Daniela</h1>
         <p class="lead">
-          En 30 minutos probamos Daniela sobre una materia de su institución, mostramos la vista docente y respondemos las preguntas de su equipo académico.
+          En 30 minutos exploramos una materia de su institución, revisamos la vista docente y respondemos las preguntas de su equipo.
         </p>
       </div>
     </section>
 
     <section class="section" aria-label="Formulario y detalles de la demostración">
       <div class="container form-grid">
-        <div class="form-card">
-          <h2 style="font-size: 1.75rem;">Cuéntenos sobre su institución</h2>
-          <p style="color: var(--ink-muted); margin-bottom: 24px;">
-            Respondemos en menos de un día hábil con horarios disponibles. Los campos con * son obligatorios.
-          </p>
+        <div class="form-card" id="solicitud">
+          <h2>Cuéntenos sobre su institución</h2>
+          <p id="canal">Solicite la sesión por correo. Le escribiremos para acordar un horario.</p>
+          <p class="contact-line"><a href="mailto:contacto@ruwastudio.co">contacto@ruwastudio.co</a></p>
+          <p class="privacy">Ruwa Studio usa sus datos para responder y preparar la sesión. Puede pedir su eliminación por el mismo correo. Evite incluir información de estudiantes.</p>
 
-          <form data-demo-form novalidate>
+          <form data-demo-form action="/api/solicitudes" method="post" novalidate hidden>
+            <p class="field-hint">Los campos con * son obligatorios.</p>
+            <label hidden>Sitio web <input name="website" autocomplete="off" tabindex="-1"></label>
             <div class="field-row">
               <div class="field">
                 <label for="nombre">Nombre completo *</label>
-                <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej. María Fernanda Gómez">
+                <input id="nombre" aria-describedby="nombre-error" maxlength="100" name="nombre" type="text" autocomplete="name" required placeholder="Su nombre completo">
+                <span class="field-error" id="nombre-error"></span>
               </div>
 
               <div class="field">
                 <label for="correo">Correo institucional *</label>
-                <input id="correo" name="correo" type="email" autocomplete="email" required placeholder="nombre@institucion.edu.co">
+                <input id="correo" aria-describedby="correo-error" maxlength="254" name="correo" type="email" autocomplete="email" required placeholder="nombre@institucion.edu.co">
+                <span class="field-error" id="correo-error"></span>
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="institucion">Colegio o universidad *</label>
-                <input id="institucion" name="institucion" type="text" autocomplete="organization" required placeholder="Nombre de la institución">
+                <input id="institucion" aria-describedby="institucion-error" maxlength="160" name="institucion" type="text" autocomplete="organization" required placeholder="Nombre de la institución">
+                <span class="field-error" id="institucion-error"></span>
               </div>
 
               <div class="field">
                 <label for="rol">Su rol *</label>
-                <select id="rol" name="rol" required>
+                <select id="rol" aria-describedby="rol-error" name="rol" required>
                   <option value="">Seleccione una opción</option>
                   <option value="rector">Rector / Vicerrector / Director general</option>
                   <option value="decano">Decano / Director de programa</option>
@@ -99,27 +114,21 @@
                   <option value="docente">Docente</option>
                   <option value="innovacion">Innovación educativa / Tecnología</option>
                 </select>
+                <span class="field-error" id="rol-error"></span>
               </div>
             </div>
 
             <div class="field">
               <label for="contexto">Materias o grados que le gustaría ver en la demo (opcional)</label>
-              <textarea id="contexto" name="contexto" placeholder="Ej. Matemáticas en grados 9° a 11°, o Cálculo I en primer semestre..."></textarea>
-              <span class="field-hint">Usamos este dato únicamente para preparar un ejemplo pertinente para la sesión.</span>
+              <textarea id="contexto" aria-describedby="contexto-error ayuda-contexto" maxlength="600" name="contexto" placeholder="Ej. Matemáticas en grados 9° a 11°, o Cálculo I en primer semestre..."></textarea>
+                <span class="field-error" id="contexto-error"></span>
+              <span class="field-hint" id="ayuda-contexto">Usamos este dato únicamente para preparar un ejemplo pertinente para la sesión.</span>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
-              Agendar demostración de 30 minutos
-            </button>
-
-            <div
-              id="estado-formulario"
-              class="form-status"
-              role="status"
-              aria-live="polite"
-              tabindex="-1">
-            </div>
+            <button type="submit" class="btn btn-primary">Solicitar una demo de 30 minutos</button>
           </form>
+          <div id="estado-formulario" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+          <textarea id="borrador" rows="7" aria-label="Texto para copiar en su correo" readonly hidden></textarea>
         </div>
 
         <aside aria-label="Qué esperar de la demostración">
@@ -144,7 +153,7 @@
           <div class="panel-paper">
             <h3>¿Prefiere explorar primero por su cuenta?</h3>
             <p style="font-size: 0.94rem; color: var(--ink-muted);">
-              Puede revisar el funcionamiento del producto y nuestra metodología de piloto antes de agendar una reunión.
+              Puede revisar el funcionamiento del producto y nuestra metodología de piloto antes de solicitar una reunión.
             </p>
             <div class="btn-group" style="margin-top: 16px;">
               <a class="btn btn-secondary" href="productos/daniela.html">Explorar Daniela</a>
@@ -176,9 +185,10 @@
           <div class="footer-heading">Navegación</div>
           <ul class="footer-links">
             <li><a href="index.html">Inicio</a></li>
-            <li><a href="productos/daniela.html">Productos · Daniela</a></li>
+            <li><a href="productos/daniela.html">Daniela</a></li>
             <li><a href="https://daniela.ruwastudio.co/">Acceso a Daniela</a></li>
             <li><a href="para-instituciones.html">Para instituciones</a></li>
+            <li><a href="fundamentos/">Fundamentos</a></li>
             <li><a href="nosotros.html">Nosotros</a></li>
           </ul>
         </div>
@@ -188,14 +198,14 @@
           <ul class="footer-links">
             <li><a href="para-instituciones.html#piloto">Cómo funciona un piloto</a></li>
             <li><a href="para-instituciones.html#medicion">Qué medimos y cómo</a></li>
-            <li><a href="solicitar-demo.html">Solicitar una demo</a></li>
+            <li><a href="#solicitud">Solicitar una demo</a></li>
           </ul>
         </div>
 
         <div>
           <div class="footer-heading">Contacto</div>
           <ul class="footer-links">
-            <li><a href="solicitar-demo.html">Agendar demostración institucional</a></li>
+            <li><a href="#solicitud">Solicitar una demostración institucional</a></li>
             <li><span>América Latina · Colegios y universidades</span></li>
           </ul>
         </div>
@@ -208,6 +218,6 @@
     </div>
   </footer>
 
-  <script src="assets/site.js" defer></script>
+  <script src="assets/solicitud.js" defer></script>
 </body>
 </html>

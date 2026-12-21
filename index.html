@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruwa Studio — Pensar no se delega</title>
-  <meta name="description" content="Herramientas para pensar. Creamos tecnología educativa que ayuda a los estudiantes a pensar por sí mismos y deja las decisiones pedagógicas en manos de los docentes. Conoce Daniela.">
+  <title>Daniela · IA para la práctica y evaluación formativa | Ruwa Studio</title>
+  <meta name="description" content="Descubra cómo Daniela guía con pistas, reúne evidencias y ayuda al docente a decidir qué reforzar en colegios y universidades. Solicite una demostración.">
+  <script src="assets/site.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="canonical" href="https://www.ruwastudio.co/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daniela · IA para la práctica y evaluación formativa | Ruwa Studio">
+  <meta property="og:description" content="Descubra cómo Daniela guía con pistas, reúne evidencias y ayuda al docente a decidir qué reforzar en colegios y universidades. Solicite una demostración.">
+  <meta property="og:url" content="https://www.ruwastudio.co/">
+  <meta property="og:image" content="https://www.ruwastudio.co/assets/img/ruwa-studio-logo.jpg">
+  <meta property="og:image:alt" content="Ruwa Studio">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="index.html" aria-label="Ruwa Studio — Ir a inicio">
+      <a class="brand-link" href="index.html" aria-label="Ruwa Studio, Herramientas para pensar, ir al inicio">
         <span class="brand-logo-wrap">
           <img src="assets/img/ruwa-studio-logo.jpg" alt="Ruwa Studio" width="1024" height="682" fetchpriority="high">
         </span>
@@ -34,8 +43,9 @@
       <nav id="navegacion-principal" class="primary-nav" aria-label="Navegación principal">
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html" aria-current="page">Inicio</a></li>
-          <li><a class="nav-link" href="productos/daniela.html">Productos</a></li>
+          <li><a class="nav-link" href="productos/daniela.html">Daniela</a></li>
           <li><a class="nav-link" href="para-instituciones.html">Para instituciones</a></li>
+          <li><a class="nav-link" href="fundamentos/">Fundamentos</a></li>
           <li><a class="nav-link" href="nosotros.html">Nosotros</a></li>
         </ul>
         <div class="nav-cta-wrap">
@@ -47,37 +57,37 @@
   </header>
 
   <main id="contenido">
-    <!-- 1. Hero con tensión: titular memorable + tagline + prueba interactiva -->
+    <!-- Presentación y práctica guiada -->
     <section class="hero" aria-labelledby="titulo-principal">
       <div class="container hero-grid">
         <div>
           <p class="hero-tagline">Ruwa Studio · Herramientas para pensar</p>
           <h1 id="titulo-principal">Pensar no se delega.</h1>
           <p class="hero-promise">
-            Creamos tecnología educativa para colegios y universidades que <strong>ayuda a los estudiantes a pensar por sí mismos</strong> y deja las <strong>decisiones pedagógicas en manos de los docentes</strong>.
+            En colegios y universidades, <strong>Daniela guía al estudiante con pistas</strong>. El docente puede ver dónde se detuvo el grupo y decidir qué practicar en la próxima clase.
           </p>
 
           <div class="btn-group">
             <a class="btn btn-primary" href="solicitar-demo.html">Solicitar una demo</a>
-            <a class="btn btn-secondary" href="productos/daniela.html">Conocer Daniela</a>
+            <a class="btn btn-secondary" href="productos/daniela.html#mapa">Ver la decisión docente</a>
           </div>
           <p class="cta-microcopy">Sesión en vivo de 30 minutos adaptada a las materias de su institución.</p>
         </div>
 
         <!-- Chat interactivo y animado de Daniela en los 3 frentes -->
-        <aside class="socratic-demo" data-socratic-demo aria-label="Simulación animada de chat con Daniela en clase">
+        <aside id="practica" class="socratic-demo" data-socratic-demo aria-label="Simulación animada de chat con Daniela en clase">
           <div class="socratic-header">
             <div class="socratic-title">
               <img
                 class="socratic-avatar"
-                src="assets/img/daniela-thinking.png"
+                src="assets/img/daniela-thinking.webp"
                 alt=""
-                width="1024"
-                height="1024"
+                width="168"
+                height="168"
                 aria-hidden="true">
               <div>
                 <span>Chat de práctica · Daniela</span>
-                <small class="socratic-status">En clase · modo socrático activo</small>
+                <small class="socratic-status">Ejemplo ficticio · Práctica en clase</small>
               </div>
             </div>
             <div class="subject-pills" role="group" aria-label="Elegir materia del ejemplo">
@@ -88,12 +98,12 @@
           </div>
 
           <div class="socratic-body">
-            <div class="mode-tabs" role="tablist" aria-label="Comparar chat de Daniela frente a IA genérica">
-              <button type="button" role="tab" class="mode-tab mode-daniela" data-mode="daniela" aria-selected="true">
+            <div class="mode-tabs" role="group" aria-label="Elegir tipo de ayuda">
+              <button type="button" class="mode-tab mode-daniela" data-mode="daniela" aria-pressed="true">
                 Daniela · Pista socrática
               </button>
-              <button type="button" role="tab" class="mode-tab mode-generic" data-mode="generic" aria-selected="false">
-                IA genérica · Da la respuesta
+              <button type="button" class="mode-tab mode-generic" data-mode="generic" aria-pressed="false">
+                Respuesta directa
               </button>
             </div>
 
@@ -125,7 +135,7 @@
             </div>
 
             <div class="chat-teacher-note" data-chat-note>
-              <strong>Registro para el docente:</strong> tropiezo en propiedad distributiva · superado con 1 pista.
+              <strong>Para el docente</strong> · Corrigió la distribución con una pista. ¿Podrá aplicarla en otra expresión?
             </div>
           </div>
 
@@ -137,60 +147,19 @@
       </div>
     </section>
 
-    <!-- 2. La problemática con evidencia científica arbitrada -->
-    <section class="section section-paper problem-section" aria-labelledby="titulo-problema">
-      <div class="container problem-grid">
-        <div class="problem-anchor">
-          <div class="problem-big-stat" aria-label="Menos 17 por ciento">−17 %</div>
-          <p class="problem-stat-caption">
-            Menor desempeño en examen sin ayuda cuando los estudiantes practicaron con IA genérica sin límites, frente a quienes nunca usaron IA
-            (<a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">Bastani et al., <em>PNAS</em>, 2025</a>).
-          </p>
-          <h2 id="titulo-problema">La IA sin límites mejora la tarea, pero erosiona el aprendizaje</h2>
-          <p class="lead">
-            Cuando una herramienta entrega respuestas listas, el aula pierde señal: el trabajo aparece resuelto, pero el estudiante construye una dependencia que queda expuesta al evaluar sin ayuda.
-          </p>
-          <p class="problem-bridge">
-            Tanto prohibir la IA como entregarla sin reglas deja a la institución sin respuesta pedagógica. La evidencia apunta a una tercera vía: diseño socrático con control docente.
-          </p>
+    <section class="section section-paper" aria-labelledby="titulo-problema">
+      <div class="container split-asymmetric">
+        <div>
+          <p class="kicker">Fundamentos pedagógicos</p>
+          <h2 id="titulo-problema">¿Qué demuestra un acierto con pistas?</h2>
+          <p class="lead">Resolver con ayuda es un avance. Cambiar el problema y escuchar la explicación permite revisar qué puede hacer el estudiante por su cuenta.</p>
+          <a class="text-link" href="fundamentos/pistas.html">Leer el análisis y consultar sus fuentes →</a>
         </div>
-
-        <div class="problem-evidence">
-          <ul class="evidence-list" aria-label="Referencias científicas que sustentan la problemática">
-            <li>
-              <h3>Ilusión de dominio en la práctica</h3>
-              <p>
-                En un experimento de campo con cerca de 1.000 estudiantes de matemáticas en secundaria, quienes usaron IA abierta mejoraron <strong>+48 %</strong> durante la práctica, pero cayeron <strong>−17 %</strong> al retirarse la herramienta en el examen. Un tutor con pistas diseñadas por docentes evitó esa caída.
-              </p>
-              <a class="evidence-cite" href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">
-                Bastani et al. (2025) · Proceedings of the National Academy of Sciences (PNAS) · DOI ↗
-              </a>
-            </li>
-
-            <li>
-              <h3>Menor esfuerzo cognitivo y pensamiento crítico</h3>
-              <p>
-                En 936 casos reales estudiados por investigadores de Microsoft Research y Carnegie Mellon, la confianza pasiva en la IA generativa se asoció con menor pensamiento crítico; el criterio solo se sostuvo cuando la persona mantuvo la responsabilidad de auditar y decidir.
-              </p>
-              <a class="evidence-cite" href="https://doi.org/10.1145/3706598.3713778" target="_blank" rel="noopener noreferrer">
-                Lee et al. (2025) · ACM CHI Conference on Human Factors in Computing Systems · DOI ↗
-              </a>
-            </li>
-
-            <li>
-              <h3>El diseño pedagógico es la variable decisiva</h3>
-              <p>
-                Un ensayo aleatorizado en Harvard confirmó que restringir la IA a andamiaje breve por pistas fortalece el aprendizaje activo, en línea con la <em>Guía para la IA generativa en educación e investigación</em> de la UNESCO (2023), que advierte sobre la descarga cognitiva y exige resguardar el rol docente.
-              </p>
-              <a class="evidence-cite" href="https://doi.org/10.1038/s41598-025-97652-6" target="_blank" rel="noopener noreferrer">
-                Kestin et al. (2025) · Scientific Reports (Nature Portfolio) · DOI ↗
-              </a>
-            </li>
-          </ul>
-
-          <p class="evidence-footnote">
-            Estudios independientes revisados por pares que sustentan la problemática y el enfoque pedagógico; los resultados propios de Daniela se miden junto a cada institución en su piloto.
-          </p>
+        <div class="panel">
+          <h3>Dos momentos para observar</h3>
+          <p><strong>Durante la práctica</strong> · ¿Qué pregunta le ayudó a revisar su procedimiento?</p>
+          <p><strong>En un nuevo intento</strong> · ¿Puede reconocer la misma estructura y justificar el paso sin esa pista?</p>
+          <a class="text-link" href="fundamentos/#modelo">Explorar el modelo pedagógico de Daniela →</a>
         </div>
       </div>
     </section>
@@ -198,13 +167,13 @@
     <!-- 3. Visual protagonista animado (recreación SVG nativa de ruwa-hero-concepto) -->
     <section class="section concept-band dark-surface" aria-labelledby="titulo-concepto">
       <div class="container">
-        <h2 id="titulo-concepto" class="sr-only">Contraste animado: atajo de IA genérica frente al camino socrático de Daniela</h2>
+        <h2 id="titulo-concepto" class="sr-only">Dos formas de abordar la misma ecuación</h2>
 
         <figure class="concept-stage" id="ruwa-hero-concepto" data-reveal-path>
           <div class="concept-svg-frame">
             <svg class="concept-animated-svg" viewBox="0 0 1024 640" fill="none" role="img" aria-labelledby="svg-anim-title svg-anim-desc">
-              <title id="svg-anim-title">Pensar no se delega: atajo de IA genérica frente al camino socrático de Daniela</title>
-              <desc id="svg-anim-desc">Ante la ecuación 3(x menos 4) igual a 18, la IA genérica toma un atajo instantáneo sin pensamiento y entrega x igual a 10 copiado sin aprender. Daniela recorre una onda cian con tres preguntas socráticas hasta que el estudiante descubre x igual a 10 por sí mismo, mientras el docente ve el tropiezo y conserva la evaluación.</desc>
+              <title id="svg-anim-title">Dos formas de abordar la misma ecuación</title>
+              <desc id="svg-anim-desc">Para resolver 3(x menos 4) igual a 18 se puede mostrar el resultado o guiar la distribución del factor con preguntas. Un nuevo ejercicio ayuda a comprobar la autonomía.</desc>
 
               <defs>
                 <pattern id="ruwa-dots" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -247,16 +216,15 @@
                 <text x="69" y="363" fill="#A9C3DE" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5">«¿Cuál es la respuesta?»</text>
               </g>
 
-              <!-- Carril superior: Atajo de IA genérica -->
+              <!-- Carril superior: Respuesta directa -->
               <path class="anim-shortcut-line" d="M 268 308 L 698 158" stroke="#7E97B3" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
-              <text class="anim-shortcut-label" x="464" y="205" transform="rotate(-19.2 464 205)" text-anchor="middle" fill="#8FA8C2" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" font-weight="500">atajo · 0 pensamiento</text>
+              <text class="anim-shortcut-label" x="464" y="205" transform="rotate(-19.2 464 205)" text-anchor="middle" fill="#8FA8C2" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" font-weight="500">respuesta directa</text>
 
               <g class="anim-generic-box">
                 <rect x="698" y="114" width="256" height="90" rx="12" fill="rgba(12,41,76,0.72)" stroke="rgba(169,195,222,0.34)" stroke-width="1.2"/>
-                <text x="717" y="140" fill="#B5CCE3" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">IA GENÉRICA</text>
-                <path d="M 914 134 L 934 154 M 934 134 L 914 154" stroke="#8FA8C2" stroke-width="2.2" stroke-linecap="round"/>
-                <text x="717" y="172" fill="#DCE8F5" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="27" font-weight="800">x = 10</text>
-                <text x="717" y="193" fill="#8FA8C2" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5">Copiado. Nada aprendido.</text>
+                <text x="717" y="140" fill="#B5CCE3" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">RESULTADO</text>
+                                <text x="717" y="172" fill="#DCE8F5" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="27" font-weight="800">x = 10</text>
+                <text x="717" y="193" fill="#8FA8C2" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5">Falta ver el proceso.</text>
               </g>
 
               <!-- Carril inferior: Onda cian socrática con brillo -->
@@ -313,7 +281,7 @@
                 <circle cx="852" cy="444" r="54" fill="#0AC8F8" stroke="#8CEBFF" stroke-width="2.5"/>
                 <text x="852" y="454" text-anchor="middle" fill="#021830" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="29" font-weight="800">x = 10</text>
                 <path d="M 811 395 L 795 381 M 852 378 L 852 359 M 893 395 L 909 381" stroke="#8CEBFF" stroke-width="2.8" stroke-linecap="round"/>
-                <text x="852" y="528" text-anchor="middle" fill="#63E2FF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14.5" font-weight="800">Lo descubrió él mismo</text>
+                <text x="852" y="528" text-anchor="middle" fill="#63E2FF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14.5" font-weight="800">Ahora, otro caso</text>
               </g>
 
               <!-- Control docente y firma -->
@@ -328,7 +296,7 @@
           </div>
 
           <figcaption class="concept-controls">
-            <span>Secuencia animada del recorrido socrático frente al atajo de una IA genérica.</span>
+            <span>¿Cómo llegó a la respuesta? Pida al estudiante que explique el primer paso en otro problema.</span>
             <button type="button" class="concept-replay-btn" data-replay-path>
               Repetir recorrido
             </button>
@@ -343,17 +311,17 @@
         <div class="mascot-figure-wrap">
           <img
             class="mascot-cutout"
-            src="assets/img/daniela-mascota.png"
+            src="assets/img/daniela-mascota.webp"
             alt="Daniela, tutora socrática de Ruwa Studio, en gesto atento de escucha y reflexión"
-            width="801"
-            height="1012"
+            width="800"
+            height="1011"
             loading="lazy">
         </div>
 
         <div class="mascot-voice">
           <h2 id="titulo-voz-daniela" class="sr-only">La voz de Daniela</h2>
           <blockquote class="mascot-quote">
-            «No estoy aquí para darte la respuesta. Estoy aquí para que descubras que puedes encontrarla tú mismo.»
+            «Muéstrame dónde te detuviste. Pensemos en el siguiente paso.»
           </blockquote>
           <p class="mascot-attribution">
             <strong>Daniela</strong> · Tutor socrático configurado por cada docente sobre el plan de clase
@@ -368,48 +336,42 @@
       </div>
     </section>
 
-    <!-- 4. Un solo punto focal: la interfaz real en el aula -->
     <section class="section section-paper" aria-labelledby="titulo-interfaz">
-      <div class="container">
-        <div class="section-intro">
-          <h2 id="titulo-interfaz">El docente diseña la guía y conserva toda la evaluación</h2>
-          <p class="lead">
-            Daniela trabaja dentro de los límites de la asignatura: fuentes oficiales del curso, rúbricas explícitas y trazabilidad completa de cada intento.
-          </p>
+      <div class="container split-asymmetric">
+        <div>
+          <p class="kicker">Daniela &nbsp; / &nbsp; Mapa de aprendizaje</p>
+          <h2 id="titulo-interfaz">¿Quién necesita practicar el mismo paso?</h2>
+          <p class="lead">El docente selecciona un criterio, revisa los intentos y decide a quién ofrecer un tutor, un taller o ambos.</p>
+          <a class="btn btn-primary" href="productos/daniela.html#mapa">Probar el mapa con un ejemplo</a>
         </div>
-
-        <figure class="ui-frame ui-frame-wide">
-          <img
-            src="assets/img/daniela-ui-tutor-socratico.png"
-            alt="Pantalla real del Tutor Socrático de Daniela guiando a un estudiante con preguntas y pistas calibradas por el docente"
-            width="2880"
-            height="1800"
-            loading="lazy">
-          <figcaption class="ui-caption">
-            Vista de práctica guiada en Daniela: el estudiante consulta sobre las fuentes oficiales del curso mientras el docente audita el recorrido completo.
-          </figcaption>
-        </figure>
+        <div class="panel">
+          <p class="kicker">Ejemplo ficticio · Matemáticas</p>
+          <h3>Aplicar la propiedad distributiva</h3>
+          <p>Tres de cinco estudiantes multiplican solo el primer término en varios ejercicios.</p>
+          <div class="case-meter" aria-hidden="true"><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
+          <p><strong>En la siguiente clase</strong> · Comparar dos procedimientos con ese grupo y pedir a cada estudiante que explique qué cambia al distribuir el factor.</p>
+        </div>
       </div>
     </section>
 
-    <!-- 5. Prueba de rigor: Piloto controlado de 6 semanas con marcadores explícitos (sin cifras inventadas) -->
+    <!-- 5. Prueba de rigor: Piloto académico de 6 semanas con marcadores explícitos (sin cifras inventadas) -->
     <section class="section section-navy dark-surface" aria-labelledby="titulo-rigor">
       <div class="container rigor-grid">
         <div class="rigor-anchor">
           <div class="rigor-big-stat">6 semanas</div>
           <h2 id="titulo-rigor">Un piloto medible antes de adoptar a escala</h2>
           <p class="lead">
-            No publicamos promesas sin respaldo. Evaluamos Daniela junto con sus docentes en un curso real y dejamos documentados los indicadores que responderán si conviene escalar.
+            Acordamos con sus docentes una tarea inicial, una comprobación final y los criterios para decidir si conviene ampliar el uso de Daniela.
           </p>
           <div style="margin-top: 28px;">
             <a class="btn btn-on-dark" href="para-instituciones.html">Ver metodología completa del piloto</a>
           </div>
         </div>
 
-        <div class="rigor-ledger" aria-label="Marcadores de medición del piloto de 6 semanas">
+          <div class="rigor-ledger" role="group" aria-label="Indicadores del piloto de seis semanas">
           <div class="ledger-header">
-            <span>Indicadores acordados en el piloto</span>
-            <span class="ledger-badge">Marcadores por completar con datos reales</span>
+            <span>Indicadores del piloto</span>
+            <span class="ledger-badge">Cómo se mide</span>
           </div>
 
           <dl class="ledger-list">
@@ -418,15 +380,15 @@
                 <strong>Progreso en autonomía conceptual</strong>
                 <span>Comparación entre diagnóstico inicial y evaluación final diseñada por el docente.</span>
               </dt>
-              <dd class="ledger-value">[ — % ]</dd>
+              <dd class="ledger-value">Porcentaje</dd>
             </div>
 
             <div class="ledger-row">
               <dt>
-                <strong>Tiempo docente recuperado en seguimiento</strong>
-                <span>Horas semanales ahorradas al identificar tropiezos del grupo antes de clase.</span>
+                <strong>Tiempo docente de seguimiento</strong>
+                <span>Variación del tiempo semanal dedicado a revisar el trabajo del grupo.</span>
               </dt>
-              <dd class="ledger-value">[ — h/sem ]</dd>
+              <dd class="ledger-value">Horas por semana</dd>
             </div>
 
             <div class="ledger-row">
@@ -434,7 +396,7 @@
                 <strong>Uso sostenido durante el periodo piloto</strong>
                 <span>Estudiantes activos que completan prácticas guiadas con pistas progresivas.</span>
               </dt>
-              <dd class="ledger-value">[ — % ]</dd>
+              <dd class="ledger-value">Porcentaje</dd>
             </div>
           </dl>
         </div>
@@ -467,7 +429,7 @@
           <div>
             <h2>Evalúe Daniela con el criterio de su equipo docente</h2>
             <p>
-              Explore el producto a su ritmo o agende una demostración de 30 minutos enfocada en las materias y retos reales de su colegio o universidad.
+              Explore el producto a su ritmo o solicite una demostración de 30 minutos enfocada en las materias y retos reales de su colegio o universidad.
             </p>
           </div>
           <div class="btn-group">
@@ -499,9 +461,10 @@
           <div class="footer-heading">Navegación</div>
           <ul class="footer-links">
             <li><a href="index.html">Inicio</a></li>
-            <li><a href="productos/daniela.html">Productos · Daniela</a></li>
+            <li><a href="productos/daniela.html">Daniela</a></li>
             <li><a href="https://daniela.ruwastudio.co/">Acceso a Daniela</a></li>
             <li><a href="para-instituciones.html">Para instituciones</a></li>
+            <li><a href="fundamentos/">Fundamentos</a></li>
             <li><a href="nosotros.html">Nosotros</a></li>
           </ul>
         </div>
@@ -518,7 +481,7 @@
         <div>
           <div class="footer-heading">Contacto</div>
           <ul class="footer-links">
-            <li><a href="solicitar-demo.html">Agendar demostración institucional</a></li>
+            <li><a href="solicitar-demo.html">Solicitar una demostración institucional</a></li>
             <li><span>América Latina · Colegios y universidades</span></li>
           </ul>
         </div>
@@ -531,6 +494,5 @@
     </div>
   </footer>
 
-  <script src="assets/site.js" defer></script>
 </body>
 </html>

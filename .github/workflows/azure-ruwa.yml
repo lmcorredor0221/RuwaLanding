@@ -28,43 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Assemble only public static files
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import shutil
-
-          root = Path.cwd()
-          output = root / 'site'
-          output.mkdir()
-          pages = (
-              'index.html', 'nosotros.html',
-              'para-instituciones.html', 'solicitar-demo.html',
-          )
-          allowed = {'.html', '.css', '.js', '.jpg', '.jpeg', '.png', '.svg',
-                     '.webp', '.gif', '.ico', '.avif', '.woff', '.woff2', '.ttf'}
-          files = [root / name for name in pages]
-          for folder in ('assets', 'productos'):
-              source = root / folder
-              if not source.is_dir() or source.is_symlink():
-                  raise SystemExit(f'Invalid public directory: {folder}')
-              for item in source.rglob('*'):
-                  relative = item.relative_to(root)
-                  if item.is_symlink():
-                      raise SystemExit(f'Symlinks are not publishable: {relative}')
-                  if any(part.startswith('.') for part in relative.parts):
-                      continue
-                  if item.is_file():
-                      files.append(item)
-          for source in sorted(files):
-              relative = source.relative_to(root)
-              if source.is_symlink() or not source.is_file() or source.suffix.lower() not in allowed:
-                  raise SystemExit(f'File outside the public allowlist: {relative}')
-              target = output / relative
-              target.parent.mkdir(parents=True, exist_ok=True)
-              shutil.copy2(source, target)
-          print(f'Prepared {len(files)} public files in site/.')
-          PY
+        run: node scripts/site.cjs
 
       - name: Upload public site artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -126,6 +90,6 @@ jobs:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           action: upload
           app_location: site
-          api_location: ''
+          api_location: api
           output_location: ''
           skip_app_build: true

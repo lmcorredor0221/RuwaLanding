@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daniela — Productos · Ruwa Studio</title>
+  <title>Daniela · Tutor de IA y Mapa de aprendizaje | Ruwa Studio</title>
   <meta name="description" content="Conoce Daniela, el tutor socrático de Ruwa Studio que acompaña a cada estudiante con pistas oportunas mientras mantiene las decisiones pedagógicas en manos del docente.">
+  <script src="../assets/site.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="canonical" href="https://www.ruwastudio.co/productos/daniela.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daniela · Tutor de IA y Mapa de aprendizaje | Ruwa Studio">
+  <meta property="og:description" content="Conoce Daniela, el tutor socrático de Ruwa Studio que acompaña a cada estudiante con pistas oportunas mientras mantiene las decisiones pedagógicas en manos del docente.">
+  <meta property="og:url" content="https://www.ruwastudio.co/productos/daniela.html">
+  <meta property="og:image" content="https://www.ruwastudio.co/assets/img/ruwa-studio-logo.jpg">
+  <meta property="og:image:alt" content="Ruwa Studio">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="../index.html" aria-label="Ruwa Studio — Ir a inicio">
+      <a class="brand-link" href="../index.html" aria-label="Ruwa Studio, Herramientas para pensar, ir al inicio">
         <span class="brand-logo-wrap">
           <img src="../assets/img/ruwa-studio-logo.jpg" alt="Ruwa Studio" width="1024" height="682" fetchpriority="high">
         </span>
@@ -34,8 +43,9 @@
       <nav id="navegacion-principal" class="primary-nav" aria-label="Navegación principal">
         <ul class="nav-list">
           <li><a class="nav-link" href="../index.html">Inicio</a></li>
-          <li><a class="nav-link" href="daniela.html" aria-current="page">Productos</a></li>
+          <li><a class="nav-link" href="daniela.html" aria-current="page">Daniela</a></li>
           <li><a class="nav-link" href="../para-instituciones.html">Para instituciones</a></li>
+          <li><a class="nav-link" href="../fundamentos/">Fundamentos</a></li>
           <li><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
         </ul>
         <div class="nav-cta-wrap">
@@ -47,41 +57,52 @@
   </header>
 
   <main id="contenido">
-    <section class="page-hero" aria-labelledby="titulo-producto">
-      <div class="container split-asymmetric">
+    <section class="page-hero learning-hero" aria-labelledby="titulo-producto">
+      <div class="container learning-grid">
         <div>
-          <nav class="breadcrumb" aria-label="Ruta de navegación">
-            <a href="../index.html">Inicio</a>
-            <span aria-hidden="true">/</span>
-            <span>Productos</span>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Daniela</span>
-          </nav>
-
-          <h1 id="titulo-producto">Daniela</h1>
-          <p class="lead">
-            Acompañamiento socrático para que cada estudiante practique, descubra sus propios errores y construya criterio, mientras el docente conserva el diseño del curso y las decisiones de evaluación.
-          </p>
-
-          <div class="btn-group" style="margin-top: 26px;">
-            <a class="btn btn-primary" href="../solicitar-demo.html">Solicitar una demo de Daniela</a>
-            <a class="btn btn-secondary" href="https://daniela.ruwastudio.co/">Acceder a la plataforma</a>
+          <p class="kicker">Daniela &nbsp; / &nbsp; Mapa de aprendizaje</p>
+          <h1 id="titulo-producto">¿Qué conviene reforzar mañana?</h1>
+          <p class="lead">Elija un criterio, revise los intentos y decida qué estudiantes necesitan practicar juntos y quién puede intentarlo de forma independiente.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="../solicitar-demo.html">Solicitar una demo</a>
+            <a class="btn btn-secondary" href="../para-instituciones.html#piloto">Cómo evaluar un piloto</a>
           </div>
-          <p class="cta-microcopy">Primer producto de Ruwa Studio · Diseñado para colegios y universidades.</p>
-          <a href="../para-instituciones.html">Cómo funciona un piloto</a>
+          <p class="cta-microcopy">El docente revisa y decide qué asignar. <a href="https://daniela.ruwastudio.co/">Acceder a la plataforma</a></p>
         </div>
-
-        <figure class="ui-frame">
-          <img
-            src="../assets/img/daniela-ui-tutor-socratico.png"
-            alt="Interfaz del Tutor Socrático de Daniela guiando a un estudiante con pistas paso a paso sin revelar la respuesta final"
-            width="2880"
-            height="1800"
-            fetchpriority="high">
-          <figcaption class="ui-caption">
-            Vista de práctica guiada: Daniela responde con preguntas y pistas calibradas por el docente sobre el temario oficial del curso.
-          </figcaption>
-        </figure>
+        <div class="panel learning-map" id="mapa" tabindex="-1" data-learning-map>
+          <p class="kicker">Ejemplo ficticio &nbsp; / &nbsp; Matemáticas</p>
+          <h2>Aplicar la propiedad distributiva</h2>
+          <p class="map-hint" id="map-hint">Compare cuatro situaciones independientes.</p>
+          <div data-choices role="group" aria-labelledby="map-hint">
+              <button type="button" class="btn btn-secondary" aria-controls="caso-error">Error común</button>
+              <button type="button" class="btn btn-secondary" aria-controls="caso-ayuda">Con ayuda</button>
+              <button type="button" class="btn btn-secondary" aria-controls="caso-intento">Nuevo intento</button>
+              <button type="button" class="btn btn-secondary" aria-controls="caso-pendiente">Sin evidencia</button>
+          </div>
+          <div class="map-result" aria-live="polite" aria-atomic="true">
+              <section data-case id="caso-error">
+                <h3>Tres de cinco repiten el error</h3>
+                <div class="case-meter" aria-hidden="true"><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
+                <p>En varias tareas multiplican solo el primer término. El docente comprueba las respuestas y propone un tutor para el grupo que comparte la dificultad.</p>
+              </section>
+              <section data-case id="caso-ayuda">
+                <h3>Dos de cinco aciertan con pistas</h3>
+                <div class="case-meter" aria-hidden="true"><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+                <p>La estrategia apareció después de recibir orientación. Conviene proponer un taller con el mismo criterio y un problema distinto para comprobar la autonomía.</p>
+              </section>
+              <section data-case id="caso-intento">
+                <h3>Una respuesta para revisar</h3>
+                <div class="case-meter" aria-hidden="true"><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+                <p>Una estudiante resuelve el nuevo caso y explica ambos productos sin pistas. El docente contrasta la evidencia con el criterio y revisa si basta para cerrar la brecha.</p>
+              </section>
+              <section data-case id="caso-pendiente">
+                <h3>Aún falta una respuesta</h3>
+                <div class="case-meter" aria-hidden="true"><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+                <p>Cuando la tarea sigue abierta o la respuesta es insuficiente, conviene observar otro intento. Una entrega pendiente no equivale a una respuesta incorrecta.</p>
+              </section>
+          </div>
+          <a class="text-link" href="../fundamentos/evidencia.html">Cómo pasar del mapa a la clase →</a>
+        </div>
       </div>
     </section>
 
@@ -89,19 +110,20 @@
     <section class="section" aria-labelledby="titulo-como-funciona">
       <div class="container">
         <div class="section-intro">
-          <h2 id="titulo-como-funciona">Tres espacios conectados alrededor del plan de clase</h2>
+          <h2 id="titulo-como-funciona">Del criterio a una nueva oportunidad</h2>
           <p class="lead">
-            Daniela trabaja sobre las actividades que el docente prepara para su asignatura y devuelve información clara para orientar cada sesión presencial.
+            El docente prepara el taller, revisa las ayudas recibidas y decide qué practicar en clase. Así se conectan el aula y el trabajo digital.
           </p>
+          <a class="text-link" href="../fundamentos/#modelo">Conocer las cinco decisiones del modelo pedagógico →</a>
         </div>
 
         <div class="grid-3">
           <article class="panel">
             <img
-              src="../assets/img/daniela-author.png"
+              src="../assets/img/daniela-author.webp"
               alt="Ilustración del espacio de diseño docente en Daniela"
-              width="1024"
-              height="1024"
+              width="168"
+              height="168"
               loading="lazy"
               style="width: 68px; height: 68px; object-fit: contain; margin-bottom: 16px;">
             <h3>Diseño docente</h3>
@@ -126,10 +148,10 @@
 
           <article class="panel">
             <img
-              src="../assets/img/daniela-thinking.png"
+              src="../assets/img/daniela-thinking.webp"
               alt="Ilustración del tutor socrático de Daniela"
-              width="1024"
-              height="1024"
+              width="168"
+              height="168"
               loading="lazy"
               style="width: 68px; height: 68px; object-fit: contain; margin-bottom: 16px;">
             <h3>Tutor socrático</h3>
@@ -154,10 +176,10 @@
 
           <article class="panel">
             <img
-              src="../assets/img/daniela-evaluator.png"
+              src="../assets/img/daniela-evaluator.webp"
               alt="Ilustración del panel de evaluación y visibilidad docente en Daniela"
-              width="1024"
-              height="1024"
+              width="168"
+              height="168"
               loading="lazy"
               style="width: 68px; height: 68px; object-fit: contain; margin-bottom: 16px;">
             <h3>Visibilidad y evaluación</h3>
@@ -167,11 +189,11 @@
             <ul class="check-list">
               <li>
                 <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                <span>Semáforo cognitivo por competencia y tropiezo.</span>
+                <span>Mapa de aprendizaje por competencia, concepto, objetivo y criterio.</span>
               </li>
               <li>
                 <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                <span>Trazabilidad completa del proceso de pensamiento.</span>
+                <span>Historial de respuestas y ayudas utilizadas.</span>
               </li>
               <li>
                 <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
@@ -183,38 +205,44 @@
       </div>
     </section>
 
-    <!-- Panel docente con captura real -->
     <section class="section section-paper" aria-labelledby="titulo-panel">
       <div class="container split-asymmetric">
-        <figure class="ui-frame">
-          <img
-            src="../assets/img/daniela-ui-semaforo-analitica.png"
-            alt="Panel de analítica pedagógica y semáforo cognitivo de Daniela para docentes y coordinadores"
-            width="2880"
-            height="1800"
-            loading="lazy">
-          <figcaption class="ui-caption">
-            Panel docente: muestra qué conceptos requieren refuerzo grupal y qué estudiantes necesitan acompañamiento individual.
-          </figcaption>
-        </figure>
+        <div class="panel">
+          <p class="kicker">Tutor socrático · Ejemplo ficticio</p>
+          <h3>Un paso que vale la pena revisar</h3>
+          <div class="chat-msg chat-msg-student is-visible">
+            <span class="chat-sender">Estudiante</span>
+            <p>Al desarrollar 3(x − 4) me quedó 3x − 4.</p>
+          </div>
+          <div class="chat-msg chat-msg-daniela is-visible">
+            <span class="chat-sender">Daniela</span>
+            <p>Imagina tres grupos de (x − 4). ¿Cuántas veces aparece el −4?</p>
+          </div>
+          <div class="chat-msg chat-msg-student is-visible">
+            <span class="chat-sender">Estudiante</span>
+            <p>Tres veces. Entonces es 3x − 12.</p>
+          </div>
+          <p class="chat-teacher-note">En la próxima clase, pídale explicar cómo desarrollaría 2(x + 5) sin repetir la pista.</p>
+          <a class="text-link" href="../fundamentos/pistas.html">¿Qué demuestra un acierto con pistas? →</a>
+        </div>
 
         <div>
           <h2 id="titulo-panel">Lo que el docente ve antes de entrar a la siguiente clase</h2>
           <p class="lead">
-            En lugar de recibir entregas finales sin saber cómo se resolvieron, el equipo docente observa el recorrido real de razonamiento del grupo.
+            El equipo docente puede contrastar las entregas con las pistas y los intentos registrados durante la práctica.
           </p>
           <ul class="editorial-list" style="margin-top: 24px;">
             <li>
               <h3>Mapa de tropiezos frecuentes</h3>
-              <p>Detecta en minutos qué paso conceptual detuvo a la mayoría del curso.</p>
+              <p>Revise qué dificultad se repite y quién necesita acompañamiento individual.</p>
             </li>
             <li>
               <h3>Historial auditable</h3>
-              <p>Cada pista y conversación queda registrada para que el docente pueda explicarla y ajustarla.</p>
+              <p>Contraste las respuestas registradas con el criterio antes de decidir el refuerzo.</p>
             </li>
             <li>
               <h3>Criterio humano al centro</h3>
-              <p>Daniela organiza la evidencia de práctica; el docente decide cómo intervenir y cómo evaluar.</p>
+              <p>Una calificación aprobatoria puede coexistir con una dificultad puntual. Revise la evidencia y los criterios configurados.</p>
             </li>
           </ul>
         </div>
@@ -263,7 +291,7 @@
               </li>
               <li>
                 <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                <span>Toda aprobación o calificación definitiva requiere valoración y criterio humano.</span>
+                <span>El equipo académico define las reglas de evaluación y recuperación y revisa los casos que requieren validación.</span>
               </li>
             </ul>
           </article>
@@ -278,7 +306,7 @@
           <div>
             <h2>Pruebe Daniela sobre una materia real de su institución</h2>
             <p>
-              Revise nuestra ruta de piloto controlado o agende una sesión de 30 minutos para ver la plataforma en vivo con su equipo académico.
+              Revise nuestra ruta de piloto académico o solicite una sesión de 30 minutos para ver la plataforma en vivo con su equipo académico.
             </p>
           </div>
           <div class="btn-group">
@@ -310,9 +338,10 @@
           <div class="footer-heading">Navegación</div>
           <ul class="footer-links">
             <li><a href="../index.html">Inicio</a></li>
-            <li><a href="daniela.html">Productos · Daniela</a></li>
+            <li><a href="daniela.html">Daniela</a></li>
             <li><a href="https://daniela.ruwastudio.co/">Acceso a Daniela</a></li>
             <li><a href="../para-instituciones.html">Para instituciones</a></li>
+            <li><a href="../fundamentos/">Fundamentos</a></li>
             <li><a href="../nosotros.html">Nosotros</a></li>
           </ul>
         </div>
@@ -329,7 +358,7 @@
         <div>
           <div class="footer-heading">Contacto</div>
           <ul class="footer-links">
-            <li><a href="../solicitar-demo.html">Agendar demostración institucional</a></li>
+            <li><a href="../solicitar-demo.html">Solicitar una demostración institucional</a></li>
             <li><span>América Latina · Colegios y universidades</span></li>
           </ul>
         </div>
@@ -342,6 +371,5 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js" defer></script>
 </body>
 </html>
